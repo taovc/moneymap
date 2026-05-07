@@ -10,6 +10,8 @@
 
 [English](./README.md) · 简体中文
 
+> **免费体验 → [moneymap.tzstudio.cloud](https://moneymap.tzstudio.cloud)** —— 无需注册，全程在你的浏览器里跑。
+
 ---
 
 ## moneymap 是什么？

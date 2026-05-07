@@ -10,6 +10,8 @@
 
 [简体中文](./README.zh-CN.md) · English
 
+> **Try it free → [moneymap.tzstudio.cloud](https://moneymap.tzstudio.cloud)** — no signup, runs entirely in your browser.
+
 ---
 
 ## What is moneymap?
