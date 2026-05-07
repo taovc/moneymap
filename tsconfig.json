@@ -1,0 +1,13 @@
+{
+  "extends": "./.nuxt/tsconfig.json",
+  "compilerOptions": {
+    "ignoreDeprecations": "6.0",
+    "baseUrl": ".",
+    "paths": {
+      "@/volt/*": ["./volt/*"],
+      "~/*": ["./*"],
+      "@/modules/*": ["./modules/*"]
+    }
+  },
+  "exclude": ["node_modules", "dist", "volt"]
+}

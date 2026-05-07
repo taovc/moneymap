@@ -1,0 +1,399 @@
+@import "tailwindcss";
+@import "tailwindcss-primeui";
+@import "primeicons/primeicons.css";
+@import "floating-vue/dist/style.css";
+
+@custom-variant dark (&:where(.p-dark, .p-dark *));
+
+/* =================================================================
+ * mon-compte-simulator — Design Token System v1
+ * ----------------------------------------------------------------
+ * Dark-first finance dashboard, inspired by Revolut / Qonto.
+ * Tokens defined via Tailwind 4 @theme — classes like `bg-mcs-bg`,
+ * `text-mcs-positive`, `rounded-mcs-lg`, etc. are auto-generated.
+ * ================================================================= */
+
+@theme {
+  /* ---------- Brand neutrals (deep navy with subtle bluish tint) ---------- */
+  --color-mcs-bg: #0a0e16;
+  --color-mcs-bg-2: #0f1320;
+  --color-mcs-card: #141a26;
+  --color-mcs-card-2: #1c2432;
+  --color-mcs-card-3: #242e40;
+  --color-mcs-pill: rgba(255, 255, 255, 0.06);
+  --color-mcs-pill-hover: rgba(255, 255, 255, 0.10);
+
+  /* ---------- Text ---------- */
+  --color-mcs-text: #ffffff;
+  --color-mcs-text-2: rgba(255, 255, 255, 0.62);
+  --color-mcs-text-3: rgba(255, 255, 255, 0.38);
+  --color-mcs-text-disabled: rgba(255, 255, 255, 0.22);
+
+  /* ---------- Strokes (extremely subtle) ---------- */
+  --color-mcs-stroke: rgba(255, 255, 255, 0.06);
+  --color-mcs-stroke-2: rgba(255, 255, 255, 0.12);
+  --color-mcs-stroke-focus: rgba(255, 255, 255, 0.32);
+
+  /* ---------- Semantic — Revolut convention:
+   *   positive = vibrant green
+   *   negative = white (red reserved for true danger like delete)
+   * --------------------------------------------------------------- */
+  --color-mcs-positive: #00d68f;
+  --color-mcs-positive-soft: rgba(0, 214, 143, 0.12);
+  --color-mcs-negative: #ffffff;
+  --color-mcs-warning: #ffb547;
+  --color-mcs-warning-soft: rgba(255, 181, 71, 0.14);
+  --color-mcs-danger: #ff5b5b;
+  --color-mcs-danger-soft: rgba(255, 91, 91, 0.14);
+  --color-mcs-info: #4d8cff;
+  --color-mcs-info-soft: rgba(77, 140, 255, 0.14);
+
+  /* ---------- Card palette (Revolut Original-inspired, muted/refined) ----------
+   * Anchored on neutrals (onyx/pearl/slate) with 6 low-saturation accents.
+   * Avoid neon/fluorescent — these read as physical bank cards. */
+  --color-mcs-tone-onyx:      #0e1116;  /* deep black */
+  --color-mcs-tone-graphite:  #2a2d33;  /* charcoal */
+  --color-mcs-tone-slate:     #4a525c;  /* slate gray */
+  --color-mcs-tone-pearl:     #e8e6e1;  /* off-white */
+  --color-mcs-tone-snow:      #f6f5f1;  /* warm white */
+  --color-mcs-tone-mint:      #a6c4b3;  /* pale sage */
+  --color-mcs-tone-sky:       #9bb4ce;  /* dusty blue */
+  --color-mcs-tone-lilac:     #b4abc9;  /* muted purple */
+  --color-mcs-tone-sand:      #cfbf9f;  /* champagne */
+  --color-mcs-tone-coral:     #c98a7e;  /* dusty coral */
+  --color-mcs-tone-ocean:     #3a5a78;  /* deep blue */
+  --color-mcs-tone-pine:      #3a5a4f;  /* deep green */
+  --color-mcs-tone-plum:      #5e3d4a;  /* wine */
+
+  /* ---------- Radii ---------- */
+  --radius-mcs-xs: 8px;
+  --radius-mcs-sm: 12px;
+  --radius-mcs: 16px;
+  --radius-mcs-lg: 20px;
+  --radius-mcs-xl: 24px;
+  --radius-mcs-pill: 9999px;
+
+  /* ---------- Shadows / glows ---------- */
+  --shadow-mcs-card:
+    0 0 0 1px rgba(255, 255, 255, 0.04), 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-mcs-card-strong:
+    0 0 0 1px rgba(255, 255, 255, 0.06), 0 16px 48px rgba(0, 0, 0, 0.5);
+  --shadow-mcs-glow-blue: 0 0 32px rgba(46, 108, 255, 0.35);
+  --shadow-mcs-glow-emerald: 0 0 24px rgba(0, 214, 143, 0.25);
+
+  /* ---------- Fonts ---------- */
+  --font-display:
+    "Geist", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: var(--font-display);
+  --font-mono:
+    "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo,
+    Consolas, monospace;
+
+  /* ---------- Easing ---------- */
+  --ease-mcs-smooth: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-mcs-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---------- Animations ---------- */
+  --animate-mcs-glow: mcs-glow 4s ease-in-out infinite alternate;
+  --animate-mcs-float: mcs-float 6s ease-in-out infinite;
+
+  @keyframes mcs-glow {
+    from {
+      opacity: 0.6;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes mcs-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+}
+
+/* =================================================================
+ * PrimeVue Token Bridge (dark-first)
+ * Map --p-* to our --color-mcs-* so Volt components inherit theme.
+ * ================================================================= */
+
+:root {
+  /* PrimeVue primary — neutral white as accent (Revolut style) */
+  --p-primary-50: #ffffff;
+  --p-primary-100: rgba(255, 255, 255, 0.92);
+  --p-primary-200: rgba(255, 255, 255, 0.85);
+  --p-primary-300: rgba(255, 255, 255, 0.72);
+  --p-primary-400: rgba(255, 255, 255, 0.6);
+  --p-primary-500: #ffffff;
+  --p-primary-600: rgba(255, 255, 255, 0.92);
+  --p-primary-700: rgba(255, 255, 255, 0.85);
+  --p-primary-800: rgba(255, 255, 255, 0.72);
+  --p-primary-900: rgba(255, 255, 255, 0.6);
+  --p-primary-950: rgba(255, 255, 255, 0.5);
+
+  /* PrimeVue surface (deep navy scale) */
+  --p-surface-0: #ffffff;
+  --p-surface-50: #f7f7f7;
+  --p-surface-100: #e7e7e7;
+  --p-surface-200: #d4d4d4;
+  --p-surface-300: #a3a3a3;
+  --p-surface-400: #737373;
+  --p-surface-500: #525252;
+  --p-surface-600: #3f3f46;
+  --p-surface-700: #27272a;
+  --p-surface-800: #18181b;
+  --p-surface-900: #0f1320;
+  --p-surface-950: #0a0e16;
+
+  --p-content-border-radius: 14px;
+}
+
+/* Light mode (kept simple — reserved for future toggle) */
+:root {
+  --p-primary-color: var(--p-primary-500);
+  --p-primary-contrast-color: var(--p-surface-950);
+  --p-primary-hover-color: var(--p-primary-600);
+  --p-primary-active-color: var(--p-primary-700);
+  --p-content-border-color: var(--p-surface-200);
+  --p-content-hover-background: var(--p-surface-100);
+  --p-content-hover-color: var(--p-surface-900);
+  --p-highlight-background: var(--p-surface-100);
+  --p-highlight-color: var(--p-surface-900);
+  --p-highlight-focus-background: var(--p-surface-200);
+  --p-highlight-focus-color: var(--p-surface-900);
+  --p-text-color: var(--p-surface-800);
+  --p-text-hover-color: var(--p-surface-900);
+  --p-text-muted-color: var(--p-surface-500);
+  --p-text-hover-muted-color: var(--p-surface-700);
+}
+
+/* Dark mode (default for this app) */
+:root.p-dark {
+  --p-primary-color: #ffffff;
+  --p-primary-contrast-color: var(--color-mcs-bg);
+  --p-primary-hover-color: rgba(255, 255, 255, 0.92);
+  --p-primary-active-color: rgba(255, 255, 255, 0.85);
+  --p-content-border-color: var(--color-mcs-stroke-2);
+  --p-content-hover-background: var(--color-mcs-pill-hover);
+  --p-content-hover-color: var(--color-mcs-text);
+  --p-highlight-background: rgba(255, 255, 255, 0.10);
+  --p-highlight-color: var(--color-mcs-text);
+  --p-highlight-focus-background: rgba(255, 255, 255, 0.16);
+  --p-highlight-focus-color: var(--color-mcs-text);
+  --p-text-color: var(--color-mcs-text);
+  --p-text-hover-color: var(--color-mcs-text);
+  --p-text-muted-color: var(--color-mcs-text-2);
+  --p-text-hover-muted-color: var(--color-mcs-text);
+}
+
+/* =================================================================
+ * Base
+ * ================================================================= */
+
+:root {
+  color-scheme: dark;
+}
+
+.p-dark {
+  color-scheme: dark;
+}
+
+html,
+body,
+#__nuxt {
+  background-color: var(--color-mcs-bg);
+  color: var(--color-mcs-text);
+  min-height: 100vh;
+}
+
+body {
+  font-family: var(--font-body);
+  font-feature-settings: "kern", "liga", "calt", "ss01", "tnum";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.01em;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background-color: rgba(46, 108, 255, 0.4);
+  color: #ffffff;
+}
+
+/* =================================================================
+ * Utility classes — premium feel (Revolut/Qonto inspired)
+ * ================================================================= */
+
+@layer utilities {
+  /* Background — radial blue glow (signature dark canvas) */
+  .mcs-canvas {
+    background-color: var(--color-mcs-bg);
+    background-image:
+      radial-gradient(
+        ellipse 900px 700px at 0% 100%,
+        rgba(46, 108, 255, 0.18),
+        transparent 65%
+      ),
+      radial-gradient(
+        ellipse 700px 500px at 100% 0%,
+        rgba(99, 102, 241, 0.10),
+        transparent 65%
+      );
+    min-height: 100vh;
+  }
+
+  /* Glass card — primary content surface */
+  .mcs-card {
+    background-color: rgba(20, 26, 38, 0.72);
+    border: 1px solid var(--color-mcs-stroke);
+    border-radius: var(--radius-mcs-lg);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: var(--shadow-mcs-card);
+  }
+
+  .mcs-card-strong {
+    background-color: rgba(28, 36, 50, 0.92);
+    border: 1px solid var(--color-mcs-stroke-2);
+    border-radius: var(--radius-mcs-lg);
+    box-shadow: var(--shadow-mcs-card-strong);
+  }
+
+  /* Pill button family */
+  .mcs-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.875rem;
+    border-radius: var(--radius-mcs-pill);
+    background-color: var(--color-mcs-pill);
+    color: var(--color-mcs-text);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 0.15s var(--ease-mcs-smooth);
+    border: 0;
+  }
+  .mcs-pill:hover {
+    background-color: var(--color-mcs-pill-hover);
+  }
+
+  .mcs-pill-primary {
+    background-color: #ffffff;
+    color: var(--color-mcs-bg);
+  }
+  .mcs-pill-primary:hover {
+    background-color: rgba(255, 255, 255, 0.92);
+  }
+
+  /* Tabular numbers for monetary values */
+  .mcs-num {
+    font-family: var(--font-mono);
+    font-feature-settings: "tnum", "lnum";
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -0.02em;
+  }
+  .mcs-num-positive {
+    color: var(--color-mcs-positive);
+  }
+  .mcs-num-negative {
+    color: var(--color-mcs-negative);
+  }
+
+  /* Section labels — small uppercase, soft */
+  .mcs-label {
+    color: var(--color-mcs-text-2);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Subtle divider */
+  .mcs-divider {
+    height: 1px;
+    background-color: var(--color-mcs-stroke);
+    border: 0;
+  }
+
+  /* Range input — slim, theme-matched */
+  .mcs-range {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    outline: none;
+  }
+  .mcs-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+  }
+  .mcs-range::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 0;
+    cursor: pointer;
+  }
+
+  /* Soft hover lift for clickable cards */
+  .mcs-hover-lift {
+    transition:
+      transform 0.25s var(--ease-mcs-smooth),
+      background-color 0.2s var(--ease-mcs-smooth);
+  }
+  .mcs-hover-lift:hover {
+    transform: translateY(-2px);
+    background-color: rgba(28, 36, 50, 0.88);
+  }
+}
+
+/* =================================================================
+ * iOS Safari focus-zoom prevention.
+ * iOS auto-zooms when a focused input/select/textarea has font-size
+ * smaller than 16px. Force 16px on touch devices so the viewport stays
+ * put. Visual size of small inline inputs is preserved on desktop.
+ * ================================================================= */
+@media (hover: none) and (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* =================================================================
+ * Scrollbar
+ * ================================================================= */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.16);
+}

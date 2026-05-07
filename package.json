@@ -1,0 +1,65 @@
+{
+  "name": "moneymap",
+  "private": false,
+  "type": "module",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Local-first personal finance sandbox for managing multi-account wealth, recurring flows, and what-if simulations (FR-focused).",
+  "homepage": "https://github.com/taovc/moneymap",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/taovc/moneymap.git"
+  },
+  "bugs": {
+    "url": "https://github.com/taovc/moneymap/issues"
+  },
+  "keywords": [
+    "personal-finance",
+    "local-first",
+    "indexeddb",
+    "pwa",
+    "nuxt",
+    "vue",
+    "france",
+    "livret-a",
+    "pea",
+    "assurance-vie",
+    "wealth-projection",
+    "fire"
+  ],
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt prepare && vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@nuxtjs/i18n": "^10.2.4",
+    "@primevue/icons": "^4.5.4",
+    "@tailwindcss/vite": "^4.2.2",
+    "@vueuse/core": "^13.0.0",
+    "d3-sankey": "^0.12.3",
+    "date-fns": "^4.1.0",
+    "dexie": "^4.0.11",
+    "floating-vue": "^5.2.2",
+    "js-yaml": "^4.1.1",
+    "lucide-vue-next": "^0.460.0",
+    "mitt": "^3.0.1",
+    "nuxt": "^4.4.2",
+    "primeicons": "^7.0.0",
+    "primevue": "^4.5.4",
+    "tailwind-merge": "^3.5.0",
+    "tailwindcss": "^4.2.2",
+    "tailwindcss-primeui": "^0.6.1",
+    "vue": "^3.5.31",
+    "vue-router": "^5.0.4"
+  },
+  "devDependencies": {
+    "@types/d3-sankey": "^0.12.5",
+    "@types/js-yaml": "^4.0.9",
+    "@vite-pwa/nuxt": "^1.1.1",
+    "vue-tsc": "^3.0.7"
+  }
+}

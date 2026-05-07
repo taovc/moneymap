@@ -1,0 +1,1108 @@
+{
+  "app": {
+    "name": "moneymap",
+    "tagline": "Votre bac à sable financier personnel",
+    "version": "v0.1.0 (alpha)"
+  },
+  "nav": {
+    "home": "Accueil",
+    "cards": "Comptes",
+    "flows": "Flux",
+    "projection": "Projection",
+    "simulator": "Simulateur",
+    "insights": "Analyse",
+    "export": "Export",
+    "settings": "Réglages",
+    "more": "Plus"
+  },
+  "common": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "add": "Ajouter",
+    "loading": "Chargement…",
+    "empty": "Aucune donnée",
+    "close": "Fermer",
+    "confirm": "Confirmer",
+    "search": "Rechercher",
+    "select": "Sélectionner",
+    "required": "Obligatoire",
+    "optional": "Facultatif",
+    "notSet": "Non défini",
+    "actions": "Actions",
+    "yes": "Oui",
+    "no": "Non",
+    "next": "Suivant",
+    "back": "Précédent",
+    "done": "Terminé",
+    "reset": "Réinitialiser",
+    "retry": "Réessayer",
+    "manage": "Gérer",
+    "manageArrow": "Gérer →",
+    "copy": "Copier",
+    "copied": "Copié",
+    "download": "Télécharger",
+    "upload": "Téléverser",
+    "import": "Importer",
+    "export": "Exporter",
+    "from": "de",
+    "to": "à",
+    "to_arrow": "→",
+    "of": "/"
+  },
+  "scenario": {
+    "real": "Compte réel",
+    "simulation": "Simulation",
+    "realDesc": "Votre situation réelle",
+    "simDesc": "Bac à sable (sans impact sur le réel)",
+    "menu": {
+      "title": "Scénarios",
+      "subtitle": "Chaque scénario a ses propres flux et transactions ; les comptes sont partagés",
+      "realBadge": "RÉEL",
+      "renameTooltip": "Renommer",
+      "deleteTooltip": "Supprimer",
+      "newSandboxTooltip": "Bac vide — comptes partagés, flux non copiés",
+      "newSandbox": "Nouvelle simu",
+      "cloneCurrent": "Cloner l'actuel"
+    },
+    "rename": {
+      "title": "Renommer le scénario",
+      "message": "Nom actuel : {name}",
+      "placeholder": "Nouveau nom",
+      "confirm": "Enregistrer"
+    },
+    "create": {
+      "title": "Nouveau scénario de simulation",
+      "message": "Bac à sable vide — les comptes sont partagés entre scénarios, les flux et transactions ne sont pas copiés automatiquement",
+      "default": "Nouvelle simu",
+      "placeholder": "Ex : simuler un prêt immobilier / rembourser un prêt étudiant en avance",
+      "confirm": "Créer"
+    },
+    "clone": {
+      "title": "Cloner le scénario actif",
+      "message": "Copie tous les workflows + transactions + DCA de «{name}» vers un nouveau scénario, modifiable indépendamment",
+      "defaultSuffix": "copie",
+      "placeholder": "Nom du nouveau scénario",
+      "confirm": "Cloner"
+    },
+    "remove": {
+      "title": "Supprimer le scénario ?",
+      "message": "«{name}» et tous ses workflows / transactions ponctuelles / plans DCA seront définitivement supprimés. Les comptes et tags ne sont pas affectés.",
+      "confirm": "Supprimer",
+      "cancel": "Annuler"
+    }
+  },
+  "goals": {
+    "title": "Objectifs patrimoine",
+    "subtitle": "Voyez où vous en êtes par rapport à chaque objectif ; en cas d'écart, je suggère combien épargner en plus chaque mois",
+    "new": "Nouvel objectif",
+    "emptyTitle": "Aucun objectif défini",
+    "emptyExample": "Ex : «100 000 € avant 30 ans», «500 000 € avant la retraite à 45 ans»",
+    "monthsRemaining": "Encore {months} mois",
+    "expired": "Échéance dépassée",
+    "projectedAt": "Projeté à la date cible",
+    "shortBy": "Manque",
+    "needExtraMonthly": "Épargner {amount} de plus par mois",
+    "exceedBy": "Dépasse de {amount}",
+    "horizonTooShort": "L'horizon de projection ne couvre pas cette date — rallongez l'axe pour voir",
+    "statusOnTrack": "En bonne voie",
+    "statusBehind": "Léger retard",
+    "statusMissed": "Loin du compte"
+  },
+  "display": {
+    "modeTitle": "Affichage du patrimoine",
+    "modeSubtitle": "«Cash-flow» exclut les dettes ; «Patrimoine» inclut les dettes = patrimoine net réel",
+    "cashflowMode": "Cash-flow (hors dettes)",
+    "totalMode": "Patrimoine (avec dettes)",
+    "inflationTitle": "Afficher le pouvoir d'achat réel (ajusté de l'inflation)",
+    "inflationSubtitle": "Ajoute une courbe pointillée grise sur la projection — «ce que cet argent achète vraiment dans N ans»",
+    "inflationRate": "Inflation annuelle",
+    "inflationLow": "0 %",
+    "inflationMid": "2 % (cible BCE)",
+    "inflationHigh": "8 %",
+    "preset15": "1,5 % historique",
+    "preset20": "2 % cible BCE",
+    "preset25": "2,5 %",
+    "preset30": "3 % élevée",
+    "preset50": "5 % forte inflation"
+  },
+  "tagPicker": {
+    "inputPlaceholder": "Tapez puis Entrée…",
+    "createTag": "Entrée pour créer «{name}»"
+  },
+  "donutChart": {
+    "perBucket": "dépenses dans cette catégorie / mois",
+    "monthlyTotal": "Total dépenses mensuelles"
+  },
+  "sankeyChart": {
+    "perMonthSuffix": "/mois"
+  },
+  "moneyInput": {
+    "parseError": "Impossible à analyser"
+  },
+  "ratePill": {
+    "tooltip": "Brut {gross} − impôt {tax} → net {net}",
+    "netSuffix": "{rate} net"
+  },
+  "simControls": {
+    "stepBack": "Reculer d'un mois",
+    "pause": "Pause",
+    "play": "Lecture",
+    "stepForward": "Avancer d'un mois",
+    "reset": "Réinitialiser",
+    "speedStep": "Pas-à-pas",
+    "speedNormal": "Normal",
+    "speedFast": "Rapide"
+  },
+  "eventLog": {
+    "empty": "Aucun événement ce mois-ci",
+    "redirectedTooltip": "La cible initiale {name} est en place ; redirigé automatiquement vers le compte courant",
+    "redirectedBadge": "↪ redirigé",
+    "sourceWorkflow": "récurrent",
+    "sourceTransaction": "ponctuel",
+    "interestLabel": "Intérêts de fin de mois",
+    "externalAccount": "externe",
+    "unknownAccount": "inconnu"
+  },
+  "transactionListItem": {
+    "kindIncome": "Revenu",
+    "kindExpense": "Dépense",
+    "kindTransfer": "Virement",
+    "fallbackLabel": "Transaction",
+    "unknownAccount": "compte inconnu",
+    "externalAccount": "externe"
+  },
+  "accountSelect": {
+    "searchPlaceholder": "Rechercher compte, banque, type…",
+    "placeholder": "Choisir un compte…",
+    "emptyFilter": "Aucun compte correspondant",
+    "mirrorTag": "réservé",
+    "deletedParent": "compte parent supprimé",
+    "noCardLabel": "—"
+  },
+  "workflowListItem": {
+    "tooltipPause": "Pause",
+    "tooltipEnable": "Activer",
+    "externalAccount": "externe",
+    "unknownAccount": "inconnu"
+  },
+  "monthlyBars": {
+    "tooltipInflow": "in",
+    "tooltipOutflow": "out",
+    "tooltipNet": "net",
+    "legendInflow": "Entrées",
+    "legendOutflow": "Sorties"
+  },
+  "lineChart": {
+    "tooltipSinceStart": "depuis le départ",
+    "tooltipReal": "Réel :",
+    "tooltipRealTitle": "Pouvoir d'achat réel ajusté de l'inflation",
+    "compareDefault": "Comparer {n}"
+  },
+  "pageGuideBanner": {
+    "closeAria": "Fermer le guide"
+  },
+  "installBanner": {
+    "title": "Ajouter à l'écran d'accueil / au bureau",
+    "subtitle": "Lancement en un clic, fonctionne hors-ligne, proche d'une app native",
+    "dismissTooltip": "Plus tard",
+    "install": "Installer"
+  },
+  "yamlImport": {
+    "title": "Importer le YAML optimisé par IA",
+    "subtitle": "Compare aux workflows actuels par id → ajoute / modifie / supprime + rationale de l'IA. Comptes, cartes et tags ne sont jamais touchés.",
+    "maximizeTooltip": "Plein écran",
+    "minimizeTooltip": "Quitter le plein écran",
+    "closeTooltip": "Fermer",
+    "pastePlaceholder": "Collez le YAML complet (les balises ```yaml sont nettoyées automatiquement)...",
+    "added": "Ajoutés",
+    "modified": "Modifiés",
+    "removed": "Supprimés",
+    "unchanged": "Inchangés",
+    "txReplacement": "Transactions ponctuelles : {old} → {new}",
+    "tabList": "Liste des changements",
+    "tabSankey": "Comparer les flux",
+    "tabProjection": "Comparer les courbes",
+    "horizonLabel": "Horizon de comparaison",
+    "horizon3y": "3 ans",
+    "horizon5y": "5 ans",
+    "horizon10y": "10 ans",
+    "horizon15y": "15 ans",
+    "endDelta": "Écart final : {amount}",
+    "sankeyCurrent": "Actuel",
+    "sankeyAfter": "Après optimisation IA",
+    "sankeyEmpty": "Aucune connexion à dessiner",
+    "projectionEmpty": "Aucune donnée de compte à calculer",
+    "projectionAfter": "Après optimisation IA",
+    "legendOldEnd": "Fin actuelle",
+    "legendNewEnd": "Fin après IA",
+    "warningsTitle": "Avertissements de parsing :",
+    "repaste": "← Recoller",
+    "parseButton": "Analyser + prévisualiser",
+    "parsing": "Analyse…",
+    "applyButton": "Confirmer l'application",
+    "applying": "Application…",
+    "noActiveScenario": "Aucun scénario actif",
+    "triggerParentMissing": "Le workflow «{name}» a un parent triggered_by «{parentId}» introuvable dans le nouveau scénario",
+    "aiRationaleTag": "[Justification IA]",
+    "toastApplied": "Appliqué",
+    "toastDetail": "+{added} mod {modified} −{removed}",
+    "kindIncome": "Revenu",
+    "kindExpense": "Dépense",
+    "kindTransfer": "Virement",
+    "enabledOn": "Activé",
+    "enabledOff": "Désactivé",
+    "scheduleMonthly": "Mensuel le {day}",
+    "scheduleQuarterly": "Trimestriel · mois {month} le {day}",
+    "scheduleYearly": "Annuel le {month}/{day}",
+    "scheduleCustom": "Dates spécifiques ({n})",
+    "scheduleTriggered": "→ déclenché par {name}",
+    "amountPercentParent": "parent",
+    "amountPercentSource": "solde source",
+    "fieldName": "Nom",
+    "fieldKind": "Type",
+    "fieldEnabled": "Activé",
+    "fieldSchedule": "Périodicité",
+    "fieldAmount": "Montant",
+    "fieldFrom": "from",
+    "fieldTo": "to",
+    "fieldTags": "tags",
+    "fieldStartDate": "Date de début",
+    "fieldEndDate": "Date de fin",
+    "fieldVolatility": "Volatilité",
+    "fieldProbability": "Probabilité",
+    "emptyTagsValue": "(aucun)",
+    "externalAccount": "externe"
+  },
+  "coachMarks": {
+    "counter": "{current} / {total} · prise en main",
+    "skipAll": "Tout passer",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "gotIt": "Compris",
+    "step1Title": "Voici votre courbe",
+    "step1Body": "Survolez pour voir les chiffres mensuels. L'horizon ci-dessous bascule entre 1 / 5 / 15 ans selon la durée souhaitée.",
+    "step2Title": "Voir l'impact d'une décision",
+    "step2Body": "Vous vous demandez «combien rapporte 500 € de plus par mois sur 5 ans» ? Utilisez «Comparer des scénarios» en haut pour superposer un autre scénario sur la courbe.",
+    "step3Title": "Modifier vos flux",
+    "step3Body": "Allez dans «Flux» depuis le menu pour modifier salaire mensuel / loyer / plan d'épargne — la courbe se met à jour en direct. Les soldes de comptes sont dans «Comptes»."
+  },
+  "quickReconcile": {
+    "title": "Pointage du jour",
+    "subtitle": "Saisissez le solde réel actuel de chaque compte · vide / inchangé est ignoré",
+    "accountCount": "{count} comptes",
+    "currentBalance": "Actuel :",
+    "changedSummary": "{count} comptes seront mis à jour",
+    "noChanges": "Aucune modification",
+    "savingLabel": "Enregistrement…",
+    "applyButton": "Appliquer",
+    "savedToast": "Soldes mis à jour",
+    "savedToastDetail": "{count} comptes pointés"
+  },
+  "horizonSelector": {
+    "preset6m": "6 mois",
+    "preset1y": "1 an",
+    "preset3y": "3 ans",
+    "preset5y": "5 ans",
+    "preset15y": "15 ans",
+    "monthSuffix": "mois",
+    "customLabel": "Perso.",
+    "customMonths": "{n} mois"
+  },
+  "uncertaintyControls": {
+    "title": "Incertitude",
+    "subtitle": "La projection applique ±X % de volatilité + probabilité de déclenchement, dessine l'intervalle P10–P90",
+    "randomBadge": "stochastique",
+    "volatility": "Volatilité",
+    "probability": "Probabilité",
+    "volatility0": "Montant identique à chaque fois",
+    "volatility5": "Légère variation (factures EDF / eau)",
+    "volatility15": "Variation normale (primes / revenus annexes)",
+    "volatility30": "Forte variation (revenus de freelance)",
+    "volatilityHigh": "Très volatile (startup / dividendes)",
+    "probability100": "Se déclenche à chaque période",
+    "probability80": "Forte probabilité (ex : prime de décembre)",
+    "probability30": "Occasionnel (dividende trimestriel)",
+    "probability10": "Rare (mois de chômage / urgence médicale)",
+    "probabilityLow": "Événement très rare"
+  },
+  "lifeEvent": {
+    "title": "Événement de vie",
+    "subtitle": "Transforme un événement majeur en quelques workflows en un clic — puis /projection en montre l'impact",
+    "back": "Retour",
+    "previewTitle": "Sera créé :",
+    "applyButton": "Appliquer ({count})",
+    "applyingLabel": "Application…",
+    "scheduleMonthly": "· chaque mois le {day}",
+    "scheduleYearly": "· chaque année le {month}/{day}",
+    "scheduleOnce": "· ponctuel ({date})",
+    "toastTitle": "Événement appliqué",
+    "toastDetail": "{title} · {count} workflows créés"
+  },
+  "goalEdit": {
+    "editTitle": "Modifier l'objectif",
+    "newTitle": "Nouvel objectif",
+    "subtitle": "Combien atteindre à une date donnée — la projection trace une ligne de référence et calcule l'écart mensuel",
+    "name": "Nom",
+    "namePlaceholder": "Ex : 100 000 € avant 30 ans",
+    "emoji": "Émoji (facultatif)",
+    "target": "Montant cible",
+    "date": "Date cible",
+    "savingLabel": "Enregistrement…",
+    "savedToast": "Objectif mis à jour",
+    "createdToast": "Objectif créé",
+    "deletedToast": "Objectif supprimé"
+  },
+  "workflowSourceSelect": {
+    "searchPlaceholder": "Rechercher un workflow…",
+    "placeholder": "Choisir un autre workflow comme source de déclenchement…",
+    "chainBadge": "chaîné",
+    "chainTooltip": "Ce flux est lui-même un enfant. Le choisir comme source crée une chaîne de déclenchement.",
+    "disabledBadge": "désactivé",
+    "emptyFilter": "Aucun workflow correspondant",
+    "empty": "Aucun workflow disponible — créez-en un d'abord, puis vous pourrez le choisir comme source ici.",
+    "kindIncome": "Revenu",
+    "kindExpense": "Dépense",
+    "kindTransfer": "Virement"
+  },
+  "flowTemplate": {
+    "editTitle": "Modifier le modèle",
+    "newTitle": "Modèle de répartition d'épargne",
+    "editSub": "Modifie le parent + les enfants déclenchés ensemble, synchronisés à l'application",
+    "newSub": "Création groupée : 1 flux parent + N enfants déclenchés",
+    "parentTitle": "Flux parent",
+    "kindIncome": "Revenu",
+    "kindExpense": "Dépense",
+    "kindTransfer": "Virement",
+    "name": "Nom",
+    "namePlaceholder": "Ex : salaire / prêt immobilier / dépenses mensuelles",
+    "monthlyAmount": "Montant mensuel",
+    "monthlyAmountPlaceholder": "Ex : 4200",
+    "dayOfMonth": "Jour du mois",
+    "daySuffix": "",
+    "startDate": "Date de début",
+    "fromAccount": "Compte source",
+    "fromAccountPlaceholder": "Débité depuis ?",
+    "toIncomeAccount": "Compte d'encaissement",
+    "toAccount": "Compte cible",
+    "toAccountPlaceholder": "Crédité vers ?",
+    "splitsTitle": "Enfants ({count})",
+    "percentTotalPerfect": "Total exactement 100 %",
+    "percentTotalOver": "Total des pourcentages > 100 %",
+    "percentTotalUnder": "Il reste {pct} % sur le compte source",
+    "percentTotalLabel": "{pct} % alloués",
+    "fixedTotal": "· fixe {amount}",
+    "splitNumber": "Enfant {n}",
+    "amountModeLabel": "Mode du montant",
+    "amountModePercent": "Pourcentage %",
+    "amountModeFixed": "Montant fixe €",
+    "ratioLabel": "Pourcentage (%)",
+    "amountLabel": "Montant",
+    "splitNameLabel": "Nom",
+    "splitNamePlaceholder": "Ex : épargne",
+    "useRemainderTooltipDone": "Les autres enfants absorbent déjà la totalité du parent",
+    "useRemainderTooltipOk": "Définir : parent − estimation des autres enfants = reste (mode fixe)",
+    "useRemainderLabel": "Remplir avec le reste",
+    "splitTargetLabel": "Cible",
+    "splitTargetPlaceholder": "Virer vers ?",
+    "splitExternalLabel": "Dépense externe (aucun compte)",
+    "splitExternalCheckbox": "Dépense externe (ex : impôt / carte de crédit / commerçant externe)",
+    "splitTagsLabel": "Tags",
+    "estimateMonthly": "Estimation mensuelle :",
+    "estimateOfParent": "≈ {pct} % du parent",
+    "addSplit": "Ajouter un enfant",
+    "previewWillUpdate": "Sera mis à jour",
+    "previewWillCreate": "Sera créé",
+    "previewParentUnnamed": "(sans nom)",
+    "previewMonthlyDay": "· jour {day} du mois ·",
+    "previewSplitTriggered": "· lors du déclenchement",
+    "previewPercentLine": "{pct} % × montant déclencheur",
+    "previewFixedLine": "fixe {amount}",
+    "deleteGroup": "Supprimer le groupe entier",
+    "applyButtonCreate": "Appliquer (créer {count})",
+    "applyButtonSave": "Enregistrer",
+    "removeGroupTitle": "Supprimer le groupe entier ?",
+    "removeGroupMessage": "«{name}» et ses {count} enfants seront tous supprimés.",
+    "removeConfirm": "Supprimer",
+    "removeKeep": "Garder",
+    "splitDefaultSavings": "Épargne",
+    "splitDefaultInvest": "Investissement",
+    "defaultParentName": "Salaire",
+    "splitFallbackName": "Enfant de {parent}"
+  },
+  "workflowEdit": {
+    "editTitle": "Modifier le flux",
+    "newTitle": "Nouveau flux",
+    "subtitle": "Revenu / dépense / virement récurrent",
+    "name": "Nom",
+    "namePlaceholder": "Ex : salaire / prêt immobilier / répartition épargne",
+    "step1": "① Type",
+    "kindIncome": "Revenu",
+    "kindExpense": "Dépense",
+    "kindTransfer": "Virement",
+    "step2": "② Périodicité",
+    "scheduleMonthly": "Mensuel",
+    "scheduleQuarterly": "Trimestriel",
+    "scheduleYearly": "Annuel",
+    "scheduleTriggered": "Déclenché par un autre flux",
+    "dayOfMonth": "Jour",
+    "daySuffix": "",
+    "monthInQuarter": "Mois du trimestre",
+    "month1": "1er mois",
+    "month2": "2e mois",
+    "month3": "3e mois",
+    "yearlyMonth": "Mois",
+    "monthSuffix": "",
+    "yearlyDay": "Jour",
+    "triggerSource": "Source du déclenchement",
+    "triggerHint": "Choisissez un workflow mensuel / trimestriel / annuel comme parent. Quand le parent se déclenche, celui-ci aussi (montant fixe ou pourcentage du parent).",
+    "step3": "③ Montant",
+    "amountFixed": "Montant fixe",
+    "amountPercent": "Pourcentage",
+    "amountFixedPlaceholder": "Ex : 800 ou 1000+200",
+    "amountFixedHint": "Expressions mathématiques acceptées (+ − × ÷)",
+    "percentLabel": "Pourcentage",
+    "percentBasis": "Basé sur",
+    "basisTrigger": "Montant déclencheur",
+    "basisSourceBalance": "Solde du compte source",
+    "basisTriggerWarning": "ℹ️ «Montant déclencheur» nécessite que la périodicité soit «Déclenché par un autre flux» — utilise le montant du parent comme base.",
+    "basisSourceBalanceHint": "ℹ️ «Solde du compte source» prend «ce qu'il y a réellement sur le compte source à l'instant T» × pourcentage. Ex : virer 20 % du compte courant vers Livret A chaque mois — plus il y a sur le compte, plus on épargne.",
+    "fromAccount": "Compte source",
+    "toIncomeAccount": "Compte d'encaissement",
+    "toAccount": "Compte cible",
+    "redirectTitle": "Redirection automatique quand la cible est atteinte",
+    "redirectHintNoTarget": "Quand le compte cible atteint zéro (prêt) ou son plafond (épargne), rediriger la contribution vers un autre compte",
+    "redirectHintNoAccount": "Rediriger quand la cible est à zéro ou plafonnée",
+    "redirectHintDebt": "Une fois le prêt remboursé, la contribution mensuelle bascule automatiquement sur un compte secondaire",
+    "redirectHintCeiling": "Quand {name} atteint {ceiling}, l'excédent est redirigé automatiquement",
+    "redirectHintGeneric": "Rediriger quand la cible est atteinte (zéro / plafond). Le type actuel ne déclenche peut-être pas.",
+    "redirectPlaceholder": "Choisir le compte de redirection…",
+    "startDate": "Date de début",
+    "endDate": "Date de fin (facultatif)",
+    "uncertaintyTitle": "Incertitude",
+    "uncertaintySub": "Ajoutez volatilité / probabilité et la projection dessine un intervalle P10–P90",
+    "randomBadge": "stochastique",
+    "volatility": "Volatilité",
+    "volatility0": "Le montant est identique à chaque fois",
+    "volatility5": "Légère variation (factures EDF / eau)",
+    "volatility15": "Variation normale (primes / revenus annexes)",
+    "volatility30": "Forte variation (revenus de freelance)",
+    "volatilityHigh": "Très volatile (startup / dividendes)",
+    "probability": "Probabilité de déclenchement",
+    "probability100": "Se déclenche à chaque période",
+    "probability80": "Forte probabilité (ex : prime de décembre)",
+    "probability30": "Occasionnel (dividende trimestriel)",
+    "probability10": "Rare (mois de chômage / urgence médicale)",
+    "probabilityLow": "Événement très rare",
+    "tags": "Tags",
+    "notes": "Notes",
+    "enabled": "Activé",
+    "enabledSub": "Désactivé : n'apparaît pas dans la projection ni dans la chaîne de déclenchement",
+    "removeTitle": "Supprimer le flux ?",
+    "removeMessage": "«{name}» sera supprimé. Les transactions ponctuelles déjà passées ne sont pas affectées.",
+    "removeConfirm": "Supprimer",
+    "removeKeep": "Garder"
+  },
+  "transactionEdit": {
+    "editTitle": "Modifier la transaction",
+    "newTitle": "Nouvelle transaction",
+    "subtitle": "Revenu / dépense / virement ponctuel",
+    "kindLabel": "Type",
+    "kindIncome": "Revenu",
+    "kindExpense": "Dépense",
+    "kindTransfer": "Virement",
+    "amountLabel": "Montant",
+    "amountHint": "Expressions mathématiques acceptées (+ − × ÷)",
+    "amountPlaceholder": "Ex : 800 ou 1000-200",
+    "fromAccount": "Compte source",
+    "toIncomeAccount": "Compte d'encaissement",
+    "toAccount": "Compte cible",
+    "dateLabel": "Date",
+    "labelLabel": "Libellé",
+    "labelPlaceholder": "Ex : Salaire mai / Carrefour / loyer",
+    "tagsLabel": "Tags",
+    "noteLabel": "Notes",
+    "removeTitle": "Supprimer la transaction ?",
+    "removeMessage": "Cette action annule les soldes de compte et ne peut pas être annulée.",
+    "removeConfirm": "Supprimer",
+    "removeKeep": "Garder"
+  },
+  "profile": {
+    "info": "Tous les champs sont facultatifs. Les champs remplis sont utilisés par l'export IA pour personnaliser les suggestions selon votre situation réelle.",
+    "statusLabel": "Statut en France",
+    "aeCategory": "Catégorie d'activité",
+    "aeCategoryPlaceholder": "Choisir une catégorie…",
+    "birthYear": "Année de naissance",
+    "birthYearPlaceholder": "Ex : 1990",
+    "marital": "Situation familiale",
+    "maritalPlaceholder": "Choisir un statut…",
+    "children": "Nombre d'enfants",
+    "freeNote": "Notes / commentaires libres",
+    "freeNotePlaceholder": "Tout ce que vous voudriez que l'IA sache (achat immobilier récent, période de chômage, projet bébé l'an prochain…)",
+    "statusFilled": "L'export IA inclura les champs remplis",
+    "statusEmpty": "Vide — l'export IA sautera la section Profil",
+    "status": {
+      "particulier": "Particulier",
+      "salarie": "Salarié",
+      "autoEntrepreneur": "Auto-entrepreneur",
+      "freelanceBnc": "Freelance BNC",
+      "gerantSarl": "Gérant SARL",
+      "tns": "TNS (Travailleur non salarié)",
+      "etudiant": "Étudiant",
+      "retraite": "Retraité",
+      "other": "Autre"
+    },
+    "aeCat": {
+      "bicVente": "BIC · Vente de marchandises",
+      "bicServices": "BIC · Prestations commerciales",
+      "bnc": "BNC · Profession libérale"
+    },
+    "maritalOpt": {
+      "celibataire": "Célibataire",
+      "pacse": "Pacsé",
+      "marie": "Marié",
+      "divorce": "Divorcé",
+      "veuf": "Veuf"
+    }
+  },
+  "csvImport": {
+    "info": "Exportez le CSV depuis votre banque, choisissez le compte cible, le format est détecté automatiquement (Boursorama / BNP / N26 etc). Le fichier est analysé localement, jamais téléversé.",
+    "importTitle": "Importer un CSV",
+    "noAccountsHint": "Créez d'abord un compte",
+    "importHint": "Analyse des transactions récentes + suggestion de solde",
+    "monthlyReconcile": "Pointage mensuel",
+    "previewTitle": "Aperçu de l'import CSV",
+    "previewMeta": "Format détecté : {dialect} · {count} transactions",
+    "previewParseFails": "· {count} lignes non analysables",
+    "targetAccount": "Importer dans le compte",
+    "dateRange": "Période",
+    "newBalance": "Mettre à jour le solde (recommandé)",
+    "newBalancePlaceholder": "Nouveau solde",
+    "newBalanceHint": "Le CSV ne contient pas de champ «solde actuel» — copiez-le depuis l'appli bancaire et collez-le ici.",
+    "txPreview": "Aperçu des transactions (20 dernières)",
+    "alsoImportTx": "Enregistrer aussi comme «transactions ponctuelles»",
+    "alsoImportTxSub": "Conserve un historique brut. La projection n'est pas affectée (le solde est imposé).",
+    "apply": "Appliquer",
+    "parseError": "Impossible de parser le CSV : {msg}",
+    "importLabel": "Import CSV",
+    "reconcileNoAccounts": "Ajoutez des comptes pour activer les rappels",
+    "reconcileToday": "Pointage du jour effectué",
+    "reconcileDays": "Dernier pointage il y a {days} jours",
+    "reconcileWeek": "Pointage il y a {days} jours — à rafraîchir cette semaine",
+    "reconcileOverdue": "{days} jours sans pointage — fortement recommandé de rafraîchir"
+  },
+  "accountEdit": {
+    "editTitle": "Modifier le compte",
+    "newTitle": "Nouveau compte",
+    "subtitle": "Choisissez un modèle pour pré-remplir taux + plafond des comptes français",
+    "usageLabel": "Usage",
+    "independentTitle": "Compte indépendant",
+    "independentSub": "Solde propre, intérêts cumulés indépendamment",
+    "mirrorTitle": "Fonds réservés",
+    "mirrorSub": "Catégorisation mentale — pas compté deux fois dans le patrimoine",
+    "usageLockedHint": "Un compte existant ne peut pas changer d'usage — créez-en un nouveau",
+    "mirrorExample": "Ex : mettre de côté 5 000 € sur votre compte courant pour l'URSSAF trimestrielle — l'argent reste physiquement sur le compte courant, ce compte n'est qu'une «poche mentale» pour ne pas y toucher par mégarde.",
+    "mirrorParentLabel": "Lié à",
+    "mirrorParentPlaceholder": "Choisir un compte parent sur cette carte",
+    "mirrorParentSearch": "Rechercher un compte…",
+    "mirrorParentEmpty": "Aucun compte trouvé",
+    "mirrorParentNoOptions": "Aucun parent éligible sur cette carte — créez d'abord un compte indépendant sur la même carte",
+    "mirrorParentHint": "Les fonds réservés ne peuvent être liés qu'à un compte de la même carte — physiquement, c'est le même argent",
+    "templatesLabel": "Modèles de comptes",
+    "nameLabel": "Nom du compte",
+    "namePlaceholder": "Ex : Compte courant",
+    "typeLabel": "Type",
+    "balanceMirrorLabel": "Montant réservé",
+    "balanceLabel": "Solde actuel",
+    "balanceHint": "Expressions mathématiques acceptées (+ − × ÷)",
+    "balanceMirrorPlaceholder": "Montant déjà réservé (0 par défaut, se cumule via les workflows)",
+    "balancePlaceholder": "Ex : 1500 ou 1000+500",
+    "balanceMirrorSub": "C'est la part «déjà mise de côté» ; en général 0 au départ, puis cumulée mensuellement via un workflow.",
+    "annualRateLabel": "Taux annuel (%)",
+    "taxOnInterestTitle": "Imposer les intérêts",
+    "taxOnInterestSub": "Seuls les intérêts positifs (rendement) sont imposés — pas les intérêts d'emprunt",
+    "taxRateLabel": "Taux d'imposition (%)",
+    "grossRate": "Taux brut",
+    "taxRow": "Imposition",
+    "netRate": "Taux net",
+    "yearlyNet": "Intérêts nets sur 12 mois",
+    "ceilingLabel": "Plafond réglementaire (facultatif)",
+    "ceilingPlaceholder": "Aucun plafond",
+    "removeCeiling": "Supprimer le plafond",
+    "reserveTargetLabel": "Montant cible (facultatif)",
+    "reserveTargetPlaceholder": "Montant à atteindre",
+    "removeReserveTarget": "Supprimer la cible",
+    "reserveDeadlineLabel": "Échéance (facultatif)",
+    "removeReserveDeadline": "Supprimer l'échéance",
+    "reserveDeadlinePlaceholder": "Choisir une date",
+    "reserveDeadlineHint": "Rien ne se passe automatiquement à l'échéance — c'est juste un rappel visuel. Pour distribuer / remettre à zéro chaque mois, configurez un workflow dans «Flux».",
+    "notesLabel": "Notes",
+    "removeTitle": "Supprimer le compte ?",
+    "removeMessageNoChildren": "«{name}» sera définitivement supprimé. Sans possibilité d'annulation.",
+    "removeMessageWithChildren": "«{name}» et les {count} fonds réservés qui y sont liés seront définitivement supprimés. Sans possibilité d'annulation.",
+    "removeConfirm": "Supprimer",
+    "removeKeep": "Garder"
+  },
+  "cardEdit": {
+    "editTitle": "Modifier la carte",
+    "newTitle": "Nouvelle carte",
+    "subtitle": "Une carte peut contenir plusieurs sous-comptes",
+    "preview": "Aperçu",
+    "bankPresets": "Modèles de banque",
+    "name": "Nom d'affichage",
+    "namePlaceholder": "Ex : BNP carte principale",
+    "bank": "Marque de la banque (facultatif)",
+    "bankPlaceholder": "Ex : BNP Paribas",
+    "monogram": "Initiales",
+    "monogramHint": "3 lettres max",
+    "color": "Couleur de la carte",
+    "notes": "Notes",
+    "notesPlaceholder": "Notes libres…",
+    "previewName": "Nouvelle carte",
+    "removeTitle": "Supprimer la carte ?",
+    "removeMessage": "Tous les sous-comptes de «{name}» seront également supprimés, sans possibilité d'annulation.",
+    "removeConfirm": "Supprimer",
+    "removeKeep": "Garder"
+  },
+  "dataManagement": {
+    "info": "Les données restent dans le navigateur de cet appareil. Exportez en JSON pour sauvegarder ou restaurer sur un autre appareil.",
+    "exportTitle": "Exporter JSON",
+    "exportSub": "Télécharger un snapshot complet",
+    "importTitle": "Importer JSON",
+    "importSub": "Écrase les données actuelles",
+    "wipeTitle": "Effacer toutes les données",
+    "wipeSub": "Irréversible",
+    "importConfirmTitle": "L'import va écraser les données actuelles",
+    "importConfirmMsg": "«{filename}» remplacera tous les comptes, flux, transactions et profil. Exportez d'abord vos données comme sauvegarde.",
+    "importConfirm": "Confirmer l'import",
+    "demoLabel": "Un jeu de données «exemple» est chargé (démo uniquement — peut être supprimé sans toucher à vos propres données)",
+    "demoClearing": "Suppression…",
+    "demoClear": "Supprimer les données exemple",
+    "wipeConfirmTitle": "Effacer toutes les données locales ?",
+    "wipeConfirmMsg": "Toutes les cartes, comptes, tags, flux, transactions et profil seront définitivement supprimés. Exportez d'abord en JSON.",
+    "wipeConfirm": "Effacer",
+    "parseError": "Impossible de parser le JSON : {msg}",
+    "importError": "Échec de l'import : {msg}"
+  },
+  "accountListItem": {
+    "mirrorBadge": "Réserve",
+    "mirrorTypeLabel": "Fonds réservés",
+    "mirrorRelated": "lié à {name}",
+    "mirrorPercent": "{pct} % atteint",
+    "deadlineExpired": "Dépassé de {days} j",
+    "deadlineToday": "Échéance aujourd'hui",
+    "deadlineWithin": "Encore {days} j",
+    "deadlineUntil": "jusqu'au {date}",
+    "ceilingProgress": "{pct} % du plafond",
+    "reserved": "Réservé",
+    "available": "Disponible"
+  },
+  "stats": {
+    "totalWealth": "Patrimoine net",
+    "monthlyNet": "Net du mois",
+    "projection12m": "Projection à 12 mois",
+    "earnedYTD": "Gains depuis le 1er janvier",
+    "savedYTD": "Épargne depuis le 1er janvier"
+  },
+  "pwa": {
+    "newVersion": "Nouvelle version disponible",
+    "refresh": "Actualiser",
+    "later": "Plus tard"
+  },
+  "wizard": {
+    "stepBadge": "Étape {current} / {total} · {title}",
+    "loadDemo": "Voir l'exemple complet",
+    "loadingDemo": "Chargement…",
+    "skipToCurve": "Voir la courbe direct →",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "buildingModel": "Création du modèle…",
+    "seeCurve": "Voir la courbe",
+    "stepTitles": {
+      "pickTemplate": "Point de départ",
+      "tuneNumbers": "Ajuster les chiffres",
+      "pickHorizon": "Choisir la durée"
+    },
+    "step0": {
+      "title1": "Quelle est votre situation ",
+      "titleHighlight": "actuellement",
+      "title2": " ?",
+      "subtitle": "Choisissez ce qui s'en rapproche le plus — vous ajusterez les chiffres exacts à l'étape suivante. Tout est modifiable plus tard."
+    },
+    "step1": {
+      "title1": "Vos ",
+      "titleHighlight": "chiffres mensuels",
+      "title2": ", à peu près ?",
+      "subtitle": "Une estimation suffit — pas besoin d'être précis. Les valeurs par défaut du modèle sont pré-remplies ; ajustez selon votre profil.",
+      "monthlyIncome": "Revenu mensuel (brut ou net, au choix)",
+      "monthlyIncomeHint": "Salaire + activités complémentaires + autres revenus récurrents",
+      "monthlyRent": "Loyer / crédit immobilier mensuel",
+      "monthlyRentHint": "Charges, assurance, eau-électricité-gaz inclus",
+      "monthlyLiving": "Dépenses courantes mensuelles",
+      "monthlyLivingHint": "Alimentation / transport / abonnements / quotidien",
+      "cashBalance": "Solde compte courant",
+      "cashBalanceHint": "Ce qu'il y a sur la carte que vous utilisez au quotidien",
+      "savingsBalance": "Épargne existante (Livret A etc.)",
+      "savingsBalanceHint": "Livret A / LDDS / livrets bancaires classiques cumulés",
+      "estimatedMonthly": "💡 Reste estimé chaque mois :",
+      "negativeHint": "négatif — vérifiez les chiffres"
+    },
+    "step2": {
+      "title1": "Que voulez-vous ",
+      "titleHighlight": "simuler",
+      "title2": " ?",
+      "subtitle": "Choisissez une durée et la courbe apparaît. Modifiable à tout moment.",
+      "horizonLabel": "Sur quelle durée",
+      "questionsLabel": "Questions suggérées (clic = sélectionne la durée correspondante)",
+      "q1": "Combien je peux épargner sur 1 an ?",
+      "q2": "Achat immobilier dans 5 ans ?",
+      "q3": "Préparer la retraite à 15 ans ?",
+      "previewTitle": "À générer dans votre bac à sable :",
+      "previewCard": "· 1 carte bancaire + {count} comptes",
+      "previewWorkflows": "· {count} flux mensuels",
+      "previewHorizon": "· courbe de patrimoine sur {horizon}"
+    }
+  },
+  "onboarding": {
+    "label": "Commencez ici",
+    "title1": "Que voulez-vous ",
+    "titleHighlight": "simuler",
+    "title2": " ?",
+    "subtitle": "Choisissez un point de départ en 1 minute → comptes et flux sont créés automatiquement → vous voyez la courbe sur 5 ans tout de suite. Tous les chiffres sont modifiables après.",
+    "modeling": "Création du modèle…",
+    "oneClick": "Configuration 1-clic",
+    "noUpload": "Vos données restent dans votre navigateur — rien n'est téléversé.",
+    "skipBlank": "Partir d'un blanc →",
+    "whatIsThis": "Qu'est-ce que c'est ?",
+    "whatIsThisBody": "Un bac à sable «patrimoine sur N années» pour les profils multi-comptes et fiscalement complexes — pas de connexion bancaire, modèle en 5 minutes, résultats en 30 secondes. Saisissez salaire, prêt immobilier, plan d'épargne, et voyez où vous en êtes dans 5 / 10 / 15 ans.",
+    "tagPrivacy": "✓ Aucune donnée téléversée",
+    "tagFR": "✓ Fiscalité française intégrée (PFU 30 % / Livret A 3 %…)",
+    "tagMC": "✓ Monte Carlo avec intervalles d'incertitude"
+  },
+  "dashboard": {
+    "subtitleCards": "{count} cartes",
+    "subtitleAccounts": "{count} comptes",
+    "seeProjection": "Voir la courbe",
+    "runSim": "Lancer la simulation",
+    "getInsights": "Suggestions",
+    "accountsOverview": "Aperçu des comptes",
+    "comptesCount": "{count} comptes"
+  },
+  "cards": {
+    "head": {
+      "title": "Comptes",
+      "description": "Gérez vos cartes bancaires et soldes de sous-comptes — 11 types de comptes français (Livret A / LDDS / LEP / PEA / Assurance vie / Dette…) avec poches de réserve."
+    },
+    "banner": {
+      "title": "Vos cartes et soldes de comptes",
+      "body": "Une carte peut contenir plusieurs sous-comptes (courant / Livret A / LDDS / PEA…). On suit les soldes — pas de connexion bancaire."
+    },
+    "reserveHint": {
+      "title": "Astuce auto-entrepreneur",
+      "body": "Ajoutez une «réserve» sur un compte parent pour mettre de côté URSSAF / TVA / impôt — l'argent n'est pas compté deux fois dans le patrimoine, et vous savez toujours combien est réellement disponible. À la création d'un compte, choisissez «Réserve»."
+    },
+    "list": {
+      "title": "Cartes bancaires",
+      "totalsLine": "{count} cartes · patrimoine {total}",
+      "addCard": "Nouvelle carte"
+    },
+    "empty": {
+      "title": "Aucune carte pour l'instant",
+      "subtitle": "Partez d'un modèle (BNP / Boursorama / Revolut…) ou créez la vôtre. Une carte regroupe plusieurs sous-comptes.",
+      "cta": "Ajouter ma première carte"
+    },
+    "subAccounts": {
+      "title": "Sous-comptes de {name}",
+      "subtitle": "{count} comptes · total carte {total}",
+      "editCard": "Modifier la carte",
+      "addAccount": "Nouveau compte"
+    },
+    "subAccountsEmpty": {
+      "title": "Pas de sous-compte sur cette carte",
+      "subtitle": "Choisissez un modèle français (Livret A / LDDS / PEA…) pour une création en un clic",
+      "cta": "Ajouter le premier compte"
+    },
+    "reserveCta": "Ajouter une réserve à «{name}»",
+    "reconcile": {
+      "tooltip": "Mettre à jour tous les soldes en une fois",
+      "label": "Pointage du jour"
+    }
+  },
+  "flows": {
+    "head": {
+      "title": "Flux financiers",
+      "description": "Définissez les flux récurrents (mensuel / trimestriel / annuel). Ex : salaire → 8 % automatiquement vers Livret A → trop-plein basculé vers PEA."
+    },
+    "banner": {
+      "title": "Configurer les flux récurrents",
+      "body": "Exemple : salaire le 5 du mois + 30 % automatiquement vers Livret A. Une fois configuré, la projection calcule l'avenir à votre place."
+    },
+    "tabs": {
+      "workflows": "Flux",
+      "transactions": "Transactions ponctuelles"
+    },
+    "actions": {
+      "lifeEvent": "Événement de vie",
+      "lifeEventTooltip": "Grands événements → workflow (perte d'emploi / naissance / achat immobilier…)",
+      "template": "Modèle",
+      "templateShortcut": "raccourci",
+      "templateTooltip": "Création groupée : salaire + N répartitions proportionnelles",
+      "newWorkflow": "Nouveau flux",
+      "newTransaction": "Nouvelle transaction",
+      "newShort": "Nouveau"
+    },
+    "noAccounts": {
+      "title": "Ajoutez d'abord un compte",
+      "subtitle": "Les flux et transactions ont besoin d'au moins un compte source ou destinataire",
+      "cta": "Aller aux comptes"
+    },
+    "view": {
+      "list": "Liste",
+      "sankey": "Diagramme"
+    },
+    "wfEmpty": {
+      "title": "Pas encore de règle de flux",
+      "subtitle": "Ex : «salaire le 1er du mois», «sur déclenchement, 30 % vers Livret A», «URSSAF chaque trimestre»",
+      "cta": "Ajouter le premier"
+    },
+    "txEmpty": {
+      "title": "Pas de transaction ponctuelle",
+      "subtitle": "Notez manuellement un revenu, une dépense ou un virement entre comptes",
+      "cta": "Ajouter la première"
+    },
+    "sankeyEmpty": {
+      "title": "Aucune connexion à afficher",
+      "subtitle": "Activez au moins un flux REVENU / DÉPENSE / VIREMENT, ou corrigez les références de comptes"
+    },
+    "sankeyHint": "Tous les montants sont ramenés à l'équivalent mensuel (trimestriel ÷ 3, annuel ÷ 12, déclenché suit le parent). Survolez un flux pour le mettre en évidence.",
+    "groups": {
+      "income": "Revenus & répartitions",
+      "transfer": "Virements",
+      "expense": "Dépenses",
+      "disabled": "Désactivés"
+    }
+  },
+  "projection": {
+    "head": {
+      "title": "Projection",
+      "description": "Visualisez votre patrimoine sur N années — total multi-comptes, précision mensuelle, ajustement inflation, comparaison de scénarios."
+    },
+    "banner": {
+      "title": "Voir la courbe sur N années",
+      "body": "Survolez pour voir les chiffres mensuels, comparez plusieurs scénarios, activez l'ajustement inflation dans les réglages pour le pouvoir d'achat réel."
+    },
+    "header": {
+      "endTotal": "Patrimoine projeté en fin d'horizon",
+      "start": "Départ",
+      "horizonNet": "Variation nette sur {horizon}"
+    },
+    "empty": {
+      "title": "Ajoutez d'abord comptes et flux",
+      "subtitle": "La projection se base sur vos soldes réels, vos taux et tous vos flux"
+    },
+    "compare": {
+      "label": "Comparer des scénarios",
+      "placeholder": "Choisissez un ou plusieurs scénarios…",
+      "selected": "{count} sélectionné(s)",
+      "real": "Réel",
+      "endTotal": "Fin",
+      "netChange": "Variation nette",
+      "vsMain": "vs principal"
+    },
+    "chart": {
+      "legendTotal": "Patrimoine",
+      "inflationOverlay": "Pouvoir d'achat réel (inflation annuelle {rate} %)",
+      "monteCarloOverlay": "Intervalle P10–P90 ({runs} runs Monte Carlo · volatilité + événements probabilistes)"
+    },
+    "horizon": {
+      "monthUnit": "mois",
+      "yearUnit": "ans"
+    },
+    "stats": {
+      "totalInterest": "Intérêts cumulés",
+      "totalInterestSub": "Rendement épargne + intérêts d'emprunt",
+      "netFlow": "Flux net cumulé",
+      "netFlowSub": "Revenus − dépenses (hors virements et intérêts)",
+      "totalInflow": "Entrées totales",
+      "totalInflowSub": "Tous les événements REVENU",
+      "totalOutflow": "Sorties totales",
+      "totalOutflowSub": "Tous les événements DÉPENSE"
+    },
+    "interestBreakdown": {
+      "title": "Détail des intérêts",
+      "subtitle": "Contribution de chaque compte aux intérêts totaux · {range}",
+      "rangeFull": "Horizon entier",
+      "rangeFirst12": "Année 1",
+      "rangeLast12": "Dernière année",
+      "rangeFirst12Sub": "12 prochains mois",
+      "rangeLast12Sub": "12 derniers mois (capitalisation mature)",
+      "yearOnly": "{years} ans",
+      "monthOnly": "{months} mois",
+      "yearMonth": "{years} an(s) {months} mois",
+      "netLabel": "Total intérêts nets",
+      "rangeMonths": "{count} mois",
+      "annualizedTooltip": "Taux annualisé moyen pondéré par le solde de départ",
+      "annualizedLabel": "Annualisé ≈ {rate}",
+      "tagNet": "net",
+      "tagDebt": "dette"
+    },
+    "debt": {
+      "title": "Avancement du prêt",
+      "repaid": "Remboursé",
+      "remaining": "Reste"
+    }
+  },
+  "simulator": {
+    "head": {
+      "title": "Simulateur pas-à-pas",
+      "description": "Avancez mois par mois — pause pour voir le détail, modifier les soldes, revenir en arrière. Stress-testez votre plan en temps réel."
+    },
+    "banner": {
+      "title": "Avancer mois par mois",
+      "body": "Pause / modification des soldes / pas-à-pas pour chaque mois. Même moteur que la projection, mais interactif."
+    },
+    "labelCashflow": "Simuler le cash-flow",
+    "labelTotalWealth": "Simuler le patrimoine",
+    "duration": "Durée",
+    "start": "Démarrer la simulation",
+    "status": {
+      "idle": "Prêt",
+      "running": "En cours",
+      "paused": "En pause",
+      "done": "Terminé"
+    },
+    "noAccounts": {
+      "title": "Ajoutez d'abord comptes et flux",
+      "subtitle": "Le simulateur part de vos comptes réels (sans modifier l'original)"
+    },
+    "ribbon": {
+      "title": "Soldes des comptes",
+      "subtitle": "Snapshot de fin de mois"
+    },
+    "events": {
+      "title": "Événements du mois",
+      "count": "{count} événements · entrée {inflow} · sortie {outflow}"
+    },
+    "ready": "Snapshot initial prêt. ▶ pour avancer, ⏭ pour le mois par mois.",
+    "completion": {
+      "title": "Simulation terminée · {months} mois",
+      "modeCashflow": "Cash-flow",
+      "modeWealth": "Patrimoine",
+      "summary": "{mode} de {start} à {end} · variation nette {delta}"
+    }
+  },
+  "insights": {
+    "head": {
+      "title": "Analyse",
+      "description": "Détectez automatiquement les flux redondants et les leviers d'optimisation — catégories de dépenses / tendances mensuelles / suggestions stratégiques."
+    },
+    "banner": {
+      "title": "Détection automatique des doublons et des leviers",
+      "body": "À partir de vos flux et de la répartition de vos comptes : catégories de dépenses, tendances mensuelles, suggestions stratégiques en un clic."
+    },
+    "stats": {
+      "monthlyInflow": "Revenus mensuels",
+      "monthlyInflowSub": "Prévision du 1er mois · workflow REVENU + transaction",
+      "monthlyOutflow": "Dépenses mensuelles",
+      "monthlyOutflowSub": "Prévision du 1er mois · workflow DÉPENSE + transaction",
+      "monthlyNet": "Net mensuel",
+      "monthlyNetSub": "Revenus − dépenses",
+      "savingsRate": "Taux d'épargne",
+      "savingsRateSub": "Net / revenus mensuels"
+    },
+    "donut": {
+      "title": "Dépenses par catégorie (par tag · équivalent mensuel)",
+      "categoriesCount": "{count} catégories",
+      "emptyTitle": "Aucun flux de dépense taggué",
+      "emptySub": "Ajoutez des workflows de dépense dans /flows et taguez-les pour voir la répartition"
+    },
+    "trend": {
+      "title": "Tendance des entrées / sorties mensuelles",
+      "empty": "Pas encore de données mensuelles"
+    },
+    "tips": {
+      "title": "Conseils d'optimisation",
+      "subtitle": "Détectés automatiquement à partir de la configuration actuelle + projection 12 mois",
+      "noneTitle": "Aucun levier d'optimisation évident",
+      "noneSub": "Ajoutez plus de comptes / workflows pour des recommandations sur mesure"
+    }
+  },
+  "export": {
+    "head": {
+      "title": "Export IA",
+      "description": "Copiez votre scénario dans ChatGPT / Claude, demandez des optimisations, recollez. Sans friction, sans token API, confidentialité maîtrisée."
+    },
+    "banner": {
+      "title": "Exporter en markdown / YAML pour l'IA",
+      "body": "Copiez le scénario dans ChatGPT / Claude, laissez-le proposer des optimisations, puis recollez la réponse. Sans token API."
+    },
+    "loop": {
+      "title": "Boucle IA (import/export YAML des workflows)",
+      "subtitle": "Copier → coller dans ChatGPT/Claude pour optimiser les flux → recoller la réponse → je valide et remplace les workflows et transactions ponctuelles du scénario actif (les comptes ne sont pas modifiés)",
+      "copyPrompt": "Copier le prompt d'optimisation IA",
+      "copiedPrompt": "Prompt+YAML copié",
+      "copyTooltip": "Copier le prompt complet + YAML, à coller directement dans ChatGPT",
+      "applyReply": "Coller la réponse IA → appliquer",
+      "noData": "Aucun workflow / transaction à exporter. Ajoutez-en dans /flows ou créez des comptes dans /cards.",
+      "questionPlugged": "✓ Le contenu de «Que demander à l'IA ?» sera ajouté au prompt d'optimisation — l'IA répondra à votre question précise.",
+      "questionHint": "Vous voulez que l'IA traite une question précise (ex : «devrais-je ouvrir un LEP ?») ? Écrivez-la dans «Que demander à l'IA ?» — elle sera incluse dans le prompt."
+    },
+    "md": {
+      "title": "Export friendly pour l'IA",
+      "subtitle": "Génère un markdown à coller dans ChatGPT / Claude",
+      "sectionsLabel": "Sections à inclure",
+      "transactionLimit": "Combien de transactions récentes",
+      "horizonLabel": "Durée de prévision",
+      "questionLabel": "Que demander à l'IA ?",
+      "questionPlaceholder": "Ex : comment optimiser ma fiscalité ? Mon allocation est-elle cohérente ? Y a-t-il des dispositifs que je n'utilise pas ?",
+      "preview": "Aperçu",
+      "previewMeta": "{chars} caractères · ~{tokens} tokens",
+      "downloadMd": "Télécharger .md",
+      "copy": "Copier",
+      "copied": "Copié",
+      "emptyHint": "# Aucune donnée\n\nAjoutez des comptes dans /cards et des flux dans /flows, puis revenez générer le rapport.",
+      "copyError": "Échec de la copie — sélectionnez l'aperçu manuellement",
+      "copyError2": "Échec de la copie — sélectionnez le texte de la page manuellement"
+    },
+    "horizonPresets": {
+      "1y": "1 an",
+      "3y": "3 ans",
+      "10y": "10 ans",
+      "15y": "15 ans"
+    }
+  },
+  "settings": {
+    "head": {
+      "title": "Réglages",
+      "description": "Profil / préférences d'affichage / sauvegarde — ajustement inflation, mode patrimoine, import-export JSON."
+    },
+    "banner": {
+      "title": "Profil + préférences d'affichage + sauvegarde",
+      "body": "Indiquer votre profil français affine les suggestions IA ; l'ajustement inflation est dans les préférences d'affichage ; vos données s'exportent / s'importent en un clic au format JSON."
+    },
+    "profile": {
+      "title": "Profil",
+      "subtitle": "Facultatif — utilisé pour des suggestions IA plus pertinentes"
+    },
+    "display": {
+      "title": "Préférences d'affichage",
+      "subtitle": "Définit comment le patrimoine est calculé partout"
+    },
+    "csv": {
+      "title": "Import CSV / pointage bancaire",
+      "subtitle": "Mise à jour mensuelle des soldes + import de l'historique pour rester aligné avec la réalité"
+    },
+    "data": {
+      "title": "Gestion des données",
+      "subtitle": "Import / export / réinitialisation JSON"
+    },
+    "build": {
+      "version": "Version",
+      "storage": "Stockage",
+      "storageValue": "IndexedDB local",
+      "network": "Réseau",
+      "networkValue": "Sans backend · rien n'est téléversé"
+    }
+  }
+}

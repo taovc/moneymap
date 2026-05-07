@@ -1,0 +1,1108 @@
+{
+  "app": {
+    "name": "moneymap",
+    "tagline": "你的个人财务沙盘",
+    "version": "v0.1.0 (alpha)"
+  },
+  "nav": {
+    "home": "首页",
+    "cards": "账户",
+    "flows": "资金流",
+    "projection": "投影",
+    "simulator": "模拟器",
+    "insights": "分析",
+    "export": "导出",
+    "settings": "设置",
+    "more": "更多"
+  },
+  "common": {
+    "save": "保存",
+    "cancel": "取消",
+    "delete": "删除",
+    "edit": "编辑",
+    "add": "新增",
+    "loading": "加载中…",
+    "empty": "暂无数据",
+    "close": "关闭",
+    "confirm": "确认",
+    "search": "搜索",
+    "select": "选择",
+    "required": "必填",
+    "optional": "选填",
+    "notSet": "未设置",
+    "actions": "操作",
+    "yes": "是",
+    "no": "否",
+    "next": "下一步",
+    "back": "上一步",
+    "done": "完成",
+    "reset": "重置",
+    "retry": "重试",
+    "manage": "管理",
+    "manageArrow": "管理 →",
+    "copy": "复制",
+    "copied": "已复制",
+    "download": "下载",
+    "upload": "上传",
+    "import": "导入",
+    "export": "导出",
+    "from": "从",
+    "to": "到",
+    "to_arrow": "→",
+    "of": "/"
+  },
+  "scenario": {
+    "real": "真实账本",
+    "simulation": "模拟",
+    "realDesc": "你的真实账本",
+    "simDesc": "模拟沙盒（不影响真实数据）",
+    "menu": {
+      "title": "场景",
+      "subtitle": "每个场景有独立的资金流和交易，账户共享",
+      "realBadge": "REAL",
+      "renameTooltip": "改名",
+      "deleteTooltip": "删除",
+      "newSandboxTooltip": "空白沙盒——账户共享，workflow 不复制",
+      "newSandbox": "新模拟",
+      "cloneCurrent": "克隆当前"
+    },
+    "rename": {
+      "title": "重命名场景",
+      "message": "当前名：{name}",
+      "placeholder": "新名称",
+      "confirm": "保存"
+    },
+    "create": {
+      "title": "新建模拟场景",
+      "message": "空白沙盒——账户与所有场景共享，workflow / 交易不会自动复制过来",
+      "default": "新模拟",
+      "placeholder": "如：加房贷预演 / 提前还学贷",
+      "confirm": "创建"
+    },
+    "clone": {
+      "title": "克隆当前场景",
+      "message": "复制「{name}」的所有 workflow + 交易 + DCA 到新场景，独立编辑互不影响",
+      "defaultSuffix": "副本",
+      "placeholder": "新场景名称",
+      "confirm": "克隆"
+    },
+    "remove": {
+      "title": "删除场景？",
+      "message": "「{name}」及其所有 workflow / 一次性交易 / DCA 计划会被永久删除。账户和 tag 不受影响。",
+      "confirm": "删除",
+      "cancel": "取消"
+    }
+  },
+  "goals": {
+    "title": "财富目标",
+    "subtitle": "看自己离目标有多远；偏离时建议每月还需多存多少",
+    "new": "新增目标",
+    "emptyTitle": "还没设定目标",
+    "emptyExample": "例：「30 岁前 10 万 €」「45 岁退休前 50 万 €」",
+    "monthsRemaining": "还有 {months} 月",
+    "expired": "已到期",
+    "projectedAt": "在目标日期预计",
+    "shortBy": "差",
+    "needExtraMonthly": "每月还需多存 {amount}",
+    "exceedBy": "超出 {amount}",
+    "horizonTooShort": "当前投影长度未覆盖到该目标日期 — 把横轴拉长再看",
+    "statusOnTrack": "达标",
+    "statusBehind": "略落后",
+    "statusMissed": "差距大"
+  },
+  "display": {
+    "modeTitle": "总资产显示",
+    "modeSubtitle": "「现金流」不计贷款，「总资产」含贷款 = 真实净值",
+    "cashflowMode": "现金流（不含贷款）",
+    "totalMode": "总资产（含贷款）",
+    "inflationTitle": "按通胀显示真实购买力",
+    "inflationSubtitle": "投影图叠加一条灰色虚线 — 「未来 X 年这笔钱的真实购买力」",
+    "inflationRate": "年通胀率",
+    "inflationLow": "0%",
+    "inflationMid": "2% (欧元区目标)",
+    "inflationHigh": "8%",
+    "preset15": "1.5% 历史",
+    "preset20": "2% ECB 目标",
+    "preset25": "2.5%",
+    "preset30": "3% 偏高",
+    "preset50": "5% 高通胀"
+  },
+  "tagPicker": {
+    "inputPlaceholder": "输入并回车…",
+    "createTag": "回车创建「{name}」"
+  },
+  "donutChart": {
+    "perBucket": "本档支出 / 月",
+    "monthlyTotal": "月度支出合计"
+  },
+  "sankeyChart": {
+    "perMonthSuffix": "/月"
+  },
+  "moneyInput": {
+    "parseError": "无法解析"
+  },
+  "ratePill": {
+    "tooltip": "毛 {gross} − 税 {tax} → 净 {net}",
+    "netSuffix": "{rate} 净"
+  },
+  "simControls": {
+    "stepBack": "回退一月",
+    "pause": "暂停",
+    "play": "播放",
+    "stepForward": "单步前进",
+    "reset": "重置",
+    "speedStep": "单步",
+    "speedNormal": "正常",
+    "speedFast": "快进"
+  },
+  "eventLog": {
+    "empty": "本月没有事件",
+    "redirectedTooltip": "原目标 {name} 已就位，自动转向当前账户",
+    "redirectedBadge": "↪ 自动转向",
+    "sourceWorkflow": "周期流",
+    "sourceTransaction": "一次性",
+    "interestLabel": "月末计息",
+    "externalAccount": "外部",
+    "unknownAccount": "未知"
+  },
+  "transactionListItem": {
+    "kindIncome": "收入",
+    "kindExpense": "支出",
+    "kindTransfer": "转账",
+    "fallbackLabel": "交易",
+    "unknownAccount": "未知账户",
+    "externalAccount": "外部"
+  },
+  "accountSelect": {
+    "searchPlaceholder": "搜索账户、银行、类型…",
+    "placeholder": "选账户…",
+    "emptyFilter": "没有匹配的账户",
+    "mirrorTag": "预留",
+    "deletedParent": "已删除主账户",
+    "noCardLabel": "—"
+  },
+  "workflowListItem": {
+    "tooltipPause": "暂停",
+    "tooltipEnable": "启用",
+    "externalAccount": "外部",
+    "unknownAccount": "未知"
+  },
+  "monthlyBars": {
+    "tooltipInflow": "入",
+    "tooltipOutflow": "出",
+    "tooltipNet": "净",
+    "legendInflow": "入账",
+    "legendOutflow": "支出"
+  },
+  "lineChart": {
+    "tooltipSinceStart": "起始至今",
+    "tooltipReal": "实购:",
+    "tooltipRealTitle": "按通胀折算后的真实购买力",
+    "compareDefault": "对比{n}"
+  },
+  "pageGuideBanner": {
+    "closeAria": "关闭引导"
+  },
+  "installBanner": {
+    "title": "添加到主屏 / 桌面",
+    "subtitle": "一键启动，离线可用，体验更接近原生 app",
+    "dismissTooltip": "先不要",
+    "install": "安装"
+  },
+  "yamlImport": {
+    "title": "导入 AI 优化的 YAML",
+    "subtitle": "按 id 对比当前 workflow → 标出新增 / 修改 / 删除 + AI 给的 rationale。账户、卡、tag 永不被改。",
+    "maximizeTooltip": "全屏",
+    "minimizeTooltip": "退出全屏",
+    "closeTooltip": "关闭",
+    "pastePlaceholder": "粘贴整个 YAML（含 ```yaml 代码块标记也行，会自动剥掉）...",
+    "added": "新增",
+    "modified": "修改",
+    "removed": "删除",
+    "unchanged": "保持不变",
+    "txReplacement": "一次性交易：替换 {old} 条 → {new} 条",
+    "tabList": "改动列表",
+    "tabSankey": "流向图对比",
+    "tabProjection": "曲线对比",
+    "horizonLabel": "对比时长",
+    "horizon3y": "3 年",
+    "horizon5y": "5 年",
+    "horizon10y": "10 年",
+    "horizon15y": "15 年",
+    "endDelta": "期末差：{amount}",
+    "sankeyCurrent": "现状",
+    "sankeyAfter": "AI 优化后",
+    "sankeyEmpty": "无可绘连接",
+    "projectionEmpty": "没有可计算的账户数据",
+    "projectionAfter": "AI 优化后",
+    "legendOldEnd": "现状期末",
+    "legendNewEnd": "AI 优化后期末",
+    "warningsTitle": "解析告警：",
+    "repaste": "← 重新粘贴",
+    "parseButton": "解析 + 预览改动",
+    "parsing": "解析中…",
+    "applyButton": "确认应用",
+    "applying": "应用中…",
+    "noActiveScenario": "没有激活场景",
+    "triggerParentMissing": "workflow「{name}」的 triggered_by parent「{parentId}」未在新场景中找到",
+    "aiRationaleTag": "[AI 优化理由]",
+    "toastApplied": "已应用",
+    "toastDetail": "+{added} 改 {modified} −{removed}",
+    "kindIncome": "收入",
+    "kindExpense": "支出",
+    "kindTransfer": "转账",
+    "enabledOn": "启用",
+    "enabledOff": "禁用",
+    "scheduleMonthly": "每月 {day} 号",
+    "scheduleQuarterly": "每季度第 {month} 月 {day} 号",
+    "scheduleYearly": "每年 {month}/{day}",
+    "scheduleCustom": "指定日 ({n} 个)",
+    "scheduleTriggered": "→ 父触发 {name}",
+    "amountPercentParent": "父级",
+    "amountPercentSource": "源余额",
+    "fieldName": "名称",
+    "fieldKind": "类型",
+    "fieldEnabled": "启用",
+    "fieldSchedule": "节奏",
+    "fieldAmount": "金额",
+    "fieldFrom": "from",
+    "fieldTo": "to",
+    "fieldTags": "tags",
+    "fieldStartDate": "起始日",
+    "fieldEndDate": "结束日",
+    "fieldVolatility": "浮动",
+    "fieldProbability": "概率",
+    "emptyTagsValue": "（无）",
+    "externalAccount": "外部"
+  },
+  "coachMarks": {
+    "counter": "{current} / {total} · 上手提示",
+    "skipAll": "全部跳过",
+    "prev": "上一个",
+    "next": "下一个",
+    "gotIt": "知道了",
+    "step1Title": "这是你的曲线",
+    "step1Body": "鼠标移上去看每个月数字。下面 horizon 切 1 / 5 / 15 年看不同时长。",
+    "step2Title": "看一个决策的差距",
+    "step2Body": "想知道「多存 500 € 5 年差多少」？顶部「对比方案」下拉选另一个 scenario，曲线叠在一起。",
+    "step3Title": "改你的资金流",
+    "step3Body": "顶部菜单进「资金流」改月工资 / 房租 / 储蓄计划，曲线立刻更新。账户余额改在「账户」。"
+  },
+  "quickReconcile": {
+    "title": "今天对账",
+    "subtitle": "把每个账户的最新真实余额抄进去 · 留空 / 不变的会跳过",
+    "accountCount": "{count} 个账户",
+    "currentBalance": "现:",
+    "changedSummary": "将更新 {count} 个账户",
+    "noChanges": "没有改动",
+    "savingLabel": "保存中…",
+    "applyButton": "应用",
+    "savedToast": "余额已更新",
+    "savedToastDetail": "{count} 个账户已对账"
+  },
+  "horizonSelector": {
+    "preset6m": "6 月",
+    "preset1y": "1 年",
+    "preset3y": "3 年",
+    "preset5y": "5 年",
+    "preset15y": "15 年",
+    "monthSuffix": "月",
+    "customLabel": "自定义",
+    "customMonths": "{n} 月"
+  },
+  "uncertaintyControls": {
+    "title": "不确定性",
+    "subtitle": "投影按 ±X% 浮动 + 触发概率，画 P10–P90 区间",
+    "randomBadge": "随机",
+    "volatility": "浮动幅度",
+    "probability": "触发概率",
+    "volatility0": "金额每次都一样",
+    "volatility5": "轻微浮动（如水电气）",
+    "volatility15": "正常浮动（如奖金 / 副业）",
+    "volatility30": "较大浮动（如自由职业月收入）",
+    "volatilityHigh": "极不稳定（创业 / 投资分红）",
+    "probability100": "每个周期都触发",
+    "probability80": "大概率（如 12 月奖金）",
+    "probability30": "偶发（如季度分红）",
+    "probability10": "稀有（如失业月、突发医疗）",
+    "probabilityLow": "极稀有事件"
+  },
+  "lifeEvent": {
+    "title": "生活事件",
+    "subtitle": "一键把人生大事变成几条 workflow，再去 /projection 看影响",
+    "back": "返回",
+    "previewTitle": "将会创建：",
+    "applyButton": "应用 ({count} 条)",
+    "applyingLabel": "应用中…",
+    "scheduleMonthly": "· 每月 {day} 号",
+    "scheduleYearly": "· 每年 {month}/{day}",
+    "scheduleOnce": "· 一次性 ({date})",
+    "toastTitle": "已应用生活事件",
+    "toastDetail": "{title} · 新建 {count} 条 workflow"
+  },
+  "goalEdit": {
+    "editTitle": "编辑目标",
+    "newTitle": "新增目标",
+    "subtitle": "到指定日期想达到多少 — 投影图会画一条参考线，并算出每月差额",
+    "name": "名称",
+    "namePlaceholder": "例：30 岁前 10 万 €",
+    "emoji": "表情 (可选)",
+    "target": "目标金额",
+    "date": "目标日期",
+    "savingLabel": "保存中…",
+    "savedToast": "目标已更新",
+    "createdToast": "目标已创建",
+    "deletedToast": "目标已删除"
+  },
+  "workflowSourceSelect": {
+    "searchPlaceholder": "搜索 workflow…",
+    "placeholder": "选另一条 workflow 作为触发源…",
+    "chainBadge": "链式",
+    "chainTooltip": "这条本身是子流。选它做触发源会形成链式触发",
+    "disabledBadge": "已禁用",
+    "emptyFilter": "没有匹配的 workflow",
+    "empty": "没有可用的 workflow —— 先去新建一条流，然后这里就能选它做触发源。",
+    "kindIncome": "收入",
+    "kindExpense": "支出",
+    "kindTransfer": "转账"
+  },
+  "flowTemplate": {
+    "editTitle": "编辑模板",
+    "newTitle": "储蓄分流模板",
+    "editSub": "父级 + 子流（触发式）一起改，应用后自动同步",
+    "newSub": "一次创建：1 条主流 + N 条触发式子流",
+    "parentTitle": "主流（父级）",
+    "kindIncome": "收入",
+    "kindExpense": "支出",
+    "kindTransfer": "转账",
+    "name": "名称",
+    "namePlaceholder": "如：工资 / 房贷 / 月度支出",
+    "monthlyAmount": "月度金额",
+    "monthlyAmountPlaceholder": "如 4200",
+    "dayOfMonth": "每月几日",
+    "daySuffix": " 日",
+    "startDate": "起始日",
+    "fromAccount": "来源账户",
+    "fromAccountPlaceholder": "从哪扣？",
+    "toIncomeAccount": "入账账户",
+    "toAccount": "目标账户",
+    "toAccountPlaceholder": "到哪？",
+    "splitsTitle": "子流（{count} 条）",
+    "percentTotalPerfect": "比例正好 100%",
+    "percentTotalOver": "比例总和超 100%",
+    "percentTotalUnder": "还剩 {pct}% 留源账户",
+    "percentTotalLabel": "比例已分配 {pct}%",
+    "fixedTotal": "· 固定 {amount}",
+    "splitNumber": "子流 {n}",
+    "amountModeLabel": "金额模式",
+    "amountModePercent": "按比例 %",
+    "amountModeFixed": "固定金额 €",
+    "ratioLabel": "比例（%）",
+    "amountLabel": "金额",
+    "splitNameLabel": "名称",
+    "splitNamePlaceholder": "如：储蓄",
+    "useRemainderTooltipDone": "其它子流已分完父级金额",
+    "useRemainderTooltipOk": "设为：父级 − 其它子流估算 = 余下金额（固定模式）",
+    "useRemainderLabel": "填入余下可分配",
+    "splitTargetLabel": "目标",
+    "splitTargetPlaceholder": "转去哪？",
+    "splitExternalLabel": "外部支出（不进任何账户）",
+    "splitExternalCheckbox": "外部支出（如：交税 / 还信用卡 / 给外部商户）",
+    "splitTagsLabel": "标签",
+    "estimateMonthly": "估算每月：",
+    "estimateOfParent": "≈ {pct}% 的主流",
+    "addSplit": "添加一条子流",
+    "previewWillUpdate": "将会更新",
+    "previewWillCreate": "将会创建",
+    "previewParentUnnamed": "（未命名）",
+    "previewMonthlyDay": "· 每月 {day} 日 ·",
+    "previewSplitTriggered": "· 触发后",
+    "previewPercentLine": "{pct}% × 触发金额",
+    "previewFixedLine": "固定 {amount}",
+    "deleteGroup": "删除整组",
+    "applyButtonCreate": "应用（创建 {count} 条）",
+    "applyButtonSave": "保存",
+    "removeGroupTitle": "删除整组流？",
+    "removeGroupMessage": "「{name}」及其 {count} 条子流会被全部删除。",
+    "removeConfirm": "删除",
+    "removeKeep": "保留",
+    "splitDefaultSavings": "储蓄",
+    "splitDefaultInvest": "投资",
+    "defaultParentName": "工资",
+    "splitFallbackName": "{parent} 子流"
+  },
+  "workflowEdit": {
+    "editTitle": "编辑资金流",
+    "newTitle": "新增资金流",
+    "subtitle": "周期触发的入账 / 支出 / 转账",
+    "name": "名称",
+    "namePlaceholder": "如：工资 / 房贷 / 储蓄分流",
+    "step1": "① 类型",
+    "kindIncome": "收入",
+    "kindExpense": "支出",
+    "kindTransfer": "转账",
+    "step2": "② 周期",
+    "scheduleMonthly": "每月",
+    "scheduleQuarterly": "每季度",
+    "scheduleYearly": "每年",
+    "scheduleTriggered": "由其他流触发",
+    "dayOfMonth": "日期",
+    "daySuffix": " 日",
+    "monthInQuarter": "季度内月份",
+    "month1": "第 1 个月",
+    "month2": "第 2 个月",
+    "month3": "第 3 个月",
+    "yearlyMonth": "月",
+    "monthSuffix": " 月",
+    "yearlyDay": "日",
+    "triggerSource": "触发源",
+    "triggerHint": "选定一条「每月 / 每季 / 每年」的 workflow 作父级。父级触发时这条会同步执行（金额可固定或按父级比例）。",
+    "step3": "③ 金额",
+    "amountFixed": "固定金额",
+    "amountPercent": "按比例",
+    "amountFixedPlaceholder": "如 800 或 1000+200",
+    "amountFixedHint": "支持 + − × ÷ 表达式",
+    "percentLabel": "比例",
+    "percentBasis": "基于",
+    "basisTrigger": "触发金额",
+    "basisSourceBalance": "源账户余额",
+    "basisTriggerWarning": "ℹ️「触发金额」要求周期是「由其他流触发」——它会取父级流的金额做基数。",
+    "basisSourceBalanceHint": "ℹ️「源账户余额」每次触发时取\"来源账户当时实际有多少钱\"× 比例。例：月底把活期里 20% 扫去 Livret A。账户钱多就多存、少就少存。",
+    "fromAccount": "来源账户",
+    "toIncomeAccount": "入账账户",
+    "toAccount": "目标账户",
+    "redirectTitle": "目标就位后自动转向",
+    "redirectHintNoTarget": "目标账户清零（贷款）或满限（储蓄）后，把月供改投到另一账户",
+    "redirectHintNoAccount": "目标账户清零或满限后改投",
+    "redirectHintDebt": "贷款还清后，月供自动改投备用账户",
+    "redirectHintCeiling": "{name} 满 {ceiling} 后，溢出自动转向",
+    "redirectHintGeneric": "目标到位（清零 / 满限）后改投备用账户。当前类型可能不会触发",
+    "redirectPlaceholder": "选转向后的目标账户…",
+    "startDate": "起始日",
+    "endDate": "结束日（选填）",
+    "uncertaintyTitle": "不确定性",
+    "uncertaintySub": "加上波动 / 概率，投影会画出 P10–P90 区间",
+    "randomBadge": "随机",
+    "volatility": "浮动幅度",
+    "volatility0": "金额每次都一样",
+    "volatility5": "轻微浮动（如水电气）",
+    "volatility15": "正常浮动（如奖金 / 副业）",
+    "volatility30": "较大浮动（如自由职业月收入）",
+    "volatilityHigh": "极不稳定（创业 / 投资分红）",
+    "probability": "触发概率",
+    "probability100": "每个周期都触发",
+    "probability80": "大概率（如 12 月奖金）",
+    "probability30": "偶发（如季度分红）",
+    "probability10": "稀有（如失业月、突发医疗）",
+    "probabilityLow": "极稀有事件",
+    "tags": "标签",
+    "notes": "备注",
+    "enabled": "启用",
+    "enabledSub": "关闭时不会出现在投影和触发链中",
+    "removeTitle": "删除资金流？",
+    "removeMessage": "「{name}」将被删除，已发生的一次性交易不受影响。",
+    "removeConfirm": "删除",
+    "removeKeep": "保留"
+  },
+  "transactionEdit": {
+    "editTitle": "编辑交易",
+    "newTitle": "新增交易",
+    "subtitle": "一次性入账 / 支出 / 转账",
+    "kindLabel": "类型",
+    "kindIncome": "收入",
+    "kindExpense": "支出",
+    "kindTransfer": "转账",
+    "amountLabel": "金额",
+    "amountHint": "支持 + − × ÷ 表达式",
+    "amountPlaceholder": "如 800 或 1000-200",
+    "fromAccount": "来源账户",
+    "toIncomeAccount": "入账账户",
+    "toAccount": "目标账户",
+    "dateLabel": "日期",
+    "labelLabel": "说明",
+    "labelPlaceholder": "如：5 月工资 / Carrefour / 房租",
+    "tagsLabel": "标签",
+    "noteLabel": "备注",
+    "removeTitle": "删除交易？",
+    "removeMessage": "该操作会回滚账户余额，且无法撤销。",
+    "removeConfirm": "删除",
+    "removeKeep": "保留"
+  },
+  "profile": {
+    "info": "所有字段都选填。填了的字段会被 AI 导出引用，让建议更针对你的实际状况。",
+    "statusLabel": "法国身份",
+    "aeCategory": "营业类别",
+    "aeCategoryPlaceholder": "选类别…",
+    "birthYear": "出生年份",
+    "birthYearPlaceholder": "如 1990",
+    "marital": "婚姻状况",
+    "maritalPlaceholder": "选状态…",
+    "children": "子女数",
+    "freeNote": "备注 / 自由说明",
+    "freeNotePlaceholder": "任何你想让 AI 知道的额外信息（如：刚买房、有失业期、明年准备生小孩…）",
+    "statusFilled": "AI 导出会包含已填字段",
+    "statusEmpty": "暂未填写 — AI 导出将跳过 Profile 段落",
+    "status": {
+      "particulier": "个人 Particulier",
+      "salarie": "雇员 Salarié",
+      "autoEntrepreneur": "Auto-entrepreneur",
+      "freelanceBnc": "自由职业 BNC",
+      "gerantSarl": "公司经理 Gérant",
+      "tns": "独立工作者 TNS",
+      "etudiant": "学生 Étudiant",
+      "retraite": "退休 Retraité",
+      "other": "其他"
+    },
+    "aeCat": {
+      "bicVente": "BIC · 商品销售",
+      "bicServices": "BIC · 商业服务",
+      "bnc": "BNC · 自由职业"
+    },
+    "maritalOpt": {
+      "celibataire": "单身 Célibataire",
+      "pacse": "Pacsé",
+      "marie": "已婚 Marié",
+      "divorce": "离婚 Divorcé",
+      "veuf": "丧偶 Veuf"
+    }
+  },
+  "csvImport": {
+    "info": "从银行导出 CSV，选择目标账户，自动识别格式（Boursorama / BNP / N26 等）。文件不上传服务器，本地解析。",
+    "importTitle": "导入 CSV",
+    "noAccountsHint": "先建账户",
+    "importHint": "解析最近交易 + 建议余额",
+    "monthlyReconcile": "月度对账",
+    "previewTitle": "CSV 导入预览",
+    "previewMeta": "识别格式：{dialect} · {count} 条交易",
+    "previewParseFails": "· {count} 行解析失败",
+    "targetAccount": "导入到账户",
+    "dateRange": "日期区间",
+    "newBalance": "更新余额（推荐）",
+    "newBalancePlaceholder": "新余额",
+    "newBalanceHint": "CSV 没有「当前余额」字段，请去银行 app 抄一下当前余额填这里。",
+    "txPreview": "交易预览（最近 20 条）",
+    "alsoImportTx": "同时导入交易作为「一次性记录」",
+    "alsoImportTxSub": "留个原始流水档案。投影模型不会受影响（已通过余额覆盖）。",
+    "apply": "应用",
+    "parseError": "无法解析 CSV：{msg}",
+    "importLabel": "CSV 导入",
+    "reconcileNoAccounts": "添加账户后启用提醒",
+    "reconcileToday": "今天刚对过账",
+    "reconcileDays": "{days} 天前最后一次对账",
+    "reconcileWeek": "{days} 天前对账，建议本周更新",
+    "reconcileOverdue": "已 {days} 天没对账，强烈建议刷新"
+  },
+  "accountEdit": {
+    "editTitle": "编辑账户",
+    "newTitle": "新增账户",
+    "subtitle": "选模板可一键预填法国账户的利率与上限",
+    "usageLabel": "用途",
+    "independentTitle": "独立账户",
+    "independentSub": "有自己的余额，独立累计利息",
+    "mirrorTitle": "预留资金",
+    "mirrorSub": "心理分类，不重复计入总资产",
+    "usageLockedHint": "已存在的账户不能在两种用途间切换 — 请新建",
+    "mirrorExample": "例：在 TR Cash 中留 €5 000 给 URSSAF 季度计提 — 物理资金还在 TR Cash，这个账户只是\"心理上\"的分类，避免你不小心动到。",
+    "mirrorParentLabel": "关联到",
+    "mirrorParentPlaceholder": "选这张卡里的主账户",
+    "mirrorParentSearch": "搜索账户名…",
+    "mirrorParentEmpty": "没有匹配的账户",
+    "mirrorParentNoOptions": "这张卡里还没有可关联的主账户 — 先在同卡建一个独立账户再回来",
+    "mirrorParentHint": "预留资金只能关联到同一张卡里的账户 — 物理上是同一笔钱",
+    "templatesLabel": "账户模板",
+    "nameLabel": "账户名",
+    "namePlaceholder": "如：Compte courant",
+    "typeLabel": "类型",
+    "balanceMirrorLabel": "预留金额",
+    "balanceLabel": "当前余额",
+    "balanceHint": "支持 + − × ÷ 表达式",
+    "balanceMirrorPlaceholder": "现已预留多少（默认 0，之后通过 workflow 累积）",
+    "balancePlaceholder": "如 1500 或 1000+500",
+    "balanceMirrorSub": "这是\"已经留出\"的部分；通常初始 0，之后由月度 workflow 自动累积",
+    "annualRateLabel": "年利率（%）",
+    "taxOnInterestTitle": "对利息扣税",
+    "taxOnInterestSub": "只扣正利息（赚到的部分），贷款利息不扣",
+    "taxRateLabel": "税率（%）",
+    "grossRate": "毛利率",
+    "taxRow": "税率",
+    "netRate": "净利率",
+    "yearlyNet": "12 个月税后利息",
+    "ceilingLabel": "监管上限（选填）",
+    "ceilingPlaceholder": "无上限",
+    "removeCeiling": "移除上限",
+    "reserveTargetLabel": "目标额度（选填）",
+    "reserveTargetPlaceholder": "如要预留到的金额",
+    "removeReserveTarget": "移除目标",
+    "reserveDeadlineLabel": "截止日（选填）",
+    "removeReserveDeadline": "移除截止日",
+    "reserveDeadlinePlaceholder": "选日期",
+    "reserveDeadlineHint": "到期不会自动操作，只是看着提醒你。想做月度分配 / 归零，去「资金流」配一下就好。",
+    "notesLabel": "备注",
+    "removeTitle": "删除账户？",
+    "removeMessageNoChildren": "「{name}」将被永久删除，无法撤销。",
+    "removeMessageWithChildren": "「{name}」将被永久删除，且关联到它的 {count} 个预留资金账户也会一并删除。无法撤销。",
+    "removeConfirm": "删除",
+    "removeKeep": "保留"
+  },
+  "cardEdit": {
+    "editTitle": "编辑银行卡",
+    "newTitle": "新增银行卡",
+    "subtitle": "一张卡可包含多个子账户",
+    "preview": "预览",
+    "bankPresets": "银行模板",
+    "name": "显示名",
+    "namePlaceholder": "如：BNP 主卡",
+    "bank": "银行品牌（选填）",
+    "bankPlaceholder": "如：BNP Paribas",
+    "monogram": "字母缩写",
+    "monogramHint": "最多 3 字母",
+    "color": "卡面颜色",
+    "notes": "备注",
+    "notesPlaceholder": "自由备注…",
+    "previewName": "新卡",
+    "removeTitle": "删除银行卡？",
+    "removeMessage": "「{name}」下的所有子账户也会一并删除，且无法撤销。",
+    "removeConfirm": "删除",
+    "removeKeep": "保留"
+  },
+  "dataManagement": {
+    "info": "数据存在你这台设备的浏览器里。导出 JSON 文件可作备份，或在其他设备恢复。",
+    "exportTitle": "导出 JSON",
+    "exportSub": "下载完整数据快照",
+    "importTitle": "导入 JSON",
+    "importSub": "覆盖当前数据",
+    "wipeTitle": "清空所有数据",
+    "wipeSub": "不可恢复",
+    "importConfirmTitle": "导入将覆盖当前数据",
+    "importConfirmMsg": "将用「{filename}」覆盖当前所有账户、资金流、交易、Profile。建议先导出当前数据备份。",
+    "importConfirm": "确认导入",
+    "demoLabel": "当前包含一份「示例数据」（演示用，可单独清掉，不影响你自己的数据）",
+    "demoClearing": "清理中…",
+    "demoClear": "清空示例数据",
+    "wipeConfirmTitle": "清空所有本地数据？",
+    "wipeConfirmMsg": "所有银行卡、账户、Tag、资金流、交易、Profile 都会被永久删除。建议先导出 JSON 备份。",
+    "wipeConfirm": "清空",
+    "parseError": "无法解析 JSON：{msg}",
+    "importError": "导入失败：{msg}"
+  },
+  "accountListItem": {
+    "mirrorBadge": "预留",
+    "mirrorTypeLabel": "预留资金",
+    "mirrorRelated": "关联 {name}",
+    "mirrorPercent": "{pct}% 完成",
+    "deadlineExpired": "已过期 {days} 天",
+    "deadlineToday": "今天到期",
+    "deadlineWithin": "还剩 {days} 天",
+    "deadlineUntil": "截 {date}",
+    "ceilingProgress": "{pct}% du plafond",
+    "reserved": "预留",
+    "available": "可动"
+  },
+  "stats": {
+    "totalWealth": "总资产",
+    "monthlyNet": "本月净流入",
+    "projection12m": "12 个月投影",
+    "earnedYTD": "今年已赚",
+    "savedYTD": "今年已存"
+  },
+  "pwa": {
+    "newVersion": "有新版本可用",
+    "refresh": "立即刷新",
+    "later": "稍后"
+  },
+  "wizard": {
+    "stepBadge": "第 {current} / {total} 步 · {title}",
+    "loadDemo": "先看完整示例",
+    "loadingDemo": "载入中…",
+    "skipToCurve": "直接看曲线 →",
+    "prev": "上一步",
+    "next": "下一步",
+    "buildingModel": "建模中…",
+    "seeCurve": "看曲线",
+    "stepTitles": {
+      "pickTemplate": "选起点",
+      "tuneNumbers": "调数字",
+      "pickHorizon": "选时长"
+    },
+    "step0": {
+      "title1": "你",
+      "titleHighlight": "现在",
+      "title2": "是什么状态？",
+      "subtitle": "选最接近你的，下一步会让你调整具体数字。所有都可以之后改。"
+    },
+    "step1": {
+      "title1": "你的",
+      "titleHighlight": "月度数字",
+      "title2": "大概是多少？",
+      "subtitle": "估个大概就行，不必精确。模板默认值已填，按需调整。",
+      "monthlyIncome": "月收入 (毛 / 净都行)",
+      "monthlyIncomeHint": "工资 + 副业 + 其他经常性收入",
+      "monthlyRent": "月房租 / 房贷",
+      "monthlyRentHint": "含管理费、保险、水电气",
+      "monthlyLiving": "月生活开销",
+      "monthlyLivingHint": "吃饭 / 交通 / 订阅 / 日用",
+      "cashBalance": "活期账户余额",
+      "cashBalanceHint": "你日常用的银行卡里有多少",
+      "savingsBalance": "已有储蓄（Livret A 等）",
+      "savingsBalanceHint": "Livret A / LDDS / 普通储蓄账户的总和",
+      "estimatedMonthly": "💡 估算月余：",
+      "negativeHint": "入不敷出，建议检查"
+    },
+    "step2": {
+      "title1": "你想",
+      "titleHighlight": "算",
+      "title2": "什么？",
+      "subtitle": "选个时长，曲线就出来了。你随时可以改。",
+      "horizonLabel": "看多久后",
+      "questionsLabel": "推荐问题（点击会生成对应视角）",
+      "q1": "1 年后能存多少？",
+      "q2": "5 年后能买房吗？",
+      "q3": "15 年退休准备？",
+      "previewTitle": "即将生成你的财务沙盘：",
+      "previewCard": "· 1 张银行卡 + {count} 个账户",
+      "previewWorkflows": "· {count} 条月度资金流",
+      "previewHorizon": "· 看 {horizon} 后的总资产曲线"
+    }
+  },
+  "onboarding": {
+    "label": "从这里开始",
+    "title1": "你想",
+    "titleHighlight": "算",
+    "title2": "什么？",
+    "subtitle": "1 分钟选个起点 → 自动建账户 + 资金流 → 直接看 5 年曲线。所有数字都可以之后改。",
+    "modeling": "建模中…",
+    "oneClick": "一键建模",
+    "noUpload": "数据只存你浏览器，不上传任何服务器",
+    "skipBlank": "从空白开始 →",
+    "whatIsThis": "这是什么",
+    "whatIsThisBody": "为多账户、税务复杂的人做的「未来 N 年试算」沙盘——不连银行、5 分钟搭模型、30 秒看变化。你也可以输入工资、房贷、储蓄计划，看 5 / 10 / 15 年后会怎样。",
+    "tagPrivacy": "✓ 不上传任何数据",
+    "tagFR": "✓ 法国税率内置（PFU 30% / Livret A 3%…）",
+    "tagMC": "✓ 蒙特卡洛带不确定性区间"
+  },
+  "dashboard": {
+    "subtitleCards": "{count} 张卡",
+    "subtitleAccounts": "{count} 个账户",
+    "seeProjection": "看未来曲线",
+    "runSim": "运行模拟",
+    "getInsights": "优化建议",
+    "accountsOverview": "账户概览",
+    "comptesCount": "{count} 个子账户"
+  },
+  "cards": {
+    "head": {
+      "title": "账户",
+      "description": "管理你的银行卡和子账户余额 — 支持 Livret A / LDDS / LEP / PEA / Assurance vie / DEBT 等 11 种法国账户类型，含预留资金。"
+    },
+    "banner": {
+      "title": "管你的银行卡和账户余额",
+      "body": "一张卡可以放多个子账户（活期 / Livret A / LDDS / PEA…）。这里只记余额，不连银行。"
+    },
+    "reserveHint": {
+      "title": "自由职业小提示",
+      "body": "可以给主账户加「预留资金」管理 URSSAF / TVA / 年报税 — 钱不重复计入总资产，让你随时知道还能动多少。新建账户时选「预留资金」即可。"
+    },
+    "list": {
+      "title": "银行卡",
+      "totalsLine": "共 {count} 张 · 总资产 {total}",
+      "addCard": "新增银行卡"
+    },
+    "empty": {
+      "title": "还没有银行卡",
+      "subtitle": "从模板开始（BNP / Boursorama / Revolut…）或自定义。一张卡可以放多个子账户。",
+      "cta": "添加第一张卡"
+    },
+    "subAccounts": {
+      "title": "{name} 的子账户",
+      "subtitle": "{count} 个账户 · 卡内合计 {total}",
+      "editCard": "编辑卡",
+      "addAccount": "新增账户"
+    },
+    "subAccountsEmpty": {
+      "title": "这张卡还没有子账户",
+      "subtitle": "选个法国模板（Livret A / LDDS / PEA…）一键预填",
+      "cta": "加第一个账户"
+    },
+    "reserveCta": "给「{name}」加预留资金",
+    "reconcile": {
+      "tooltip": "一次性更新所有账户余额",
+      "label": "今天对账"
+    }
+  },
+  "flows": {
+    "head": {
+      "title": "资金流",
+      "description": "定每月 / 每季 / 每年的经常性资金流。例：工资到帐 → 自动 8% 转 Livret A → 余额超上限自动跳 PEA。"
+    },
+    "banner": {
+      "title": "定经常性资金流",
+      "body": "例：每月 5 号工资到帐 + 自动 30% 转 Livret A。配好后投影曲线自动算未来。"
+    },
+    "tabs": {
+      "workflows": "资金流",
+      "transactions": "一次性交易"
+    },
+    "actions": {
+      "lifeEvent": "生活事件",
+      "lifeEventTooltip": "人生大事 → workflow（失业 / 生孩子 / 买房…）",
+      "template": "模板",
+      "templateShortcut": "快捷",
+      "templateTooltip": "一键创建：工资 + N 条比例分流",
+      "newWorkflow": "新增资金流",
+      "newTransaction": "新增交易",
+      "newShort": "新增"
+    },
+    "noAccounts": {
+      "title": "先去添加账户",
+      "subtitle": "资金流和交易需要至少一个账户作为来源或目标",
+      "cta": "去账户"
+    },
+    "view": {
+      "list": "列表",
+      "sankey": "流向图"
+    },
+    "wfEmpty": {
+      "title": "还没有资金流规则",
+      "subtitle": "如「每月 1 日工资到账」「触发后 30% 转 Livret A」「每季度 URSSAF」",
+      "cta": "加第一条"
+    },
+    "txEmpty": {
+      "title": "还没有一次性交易",
+      "subtitle": "手动记一次收入、支出或账户间转账",
+      "cta": "加第一笔"
+    },
+    "sankeyEmpty": {
+      "title": "目前的资金流没有可绘制的连接",
+      "subtitle": "启用至少一条 INCOME / EXPENSE / TRANSFER workflow，或修复账户引用"
+    },
+    "sankeyHint": "所有金额都已折算成「每月等价额」（季度 / 12 ÷ 3，年度 ÷ 12，触发式跟随父级）。hover 任意流可高亮该 workflow。",
+    "groups": {
+      "income": "收入与分流",
+      "transfer": "转账",
+      "expense": "支出",
+      "disabled": "已禁用"
+    }
+  },
+  "projection": {
+    "head": {
+      "title": "投影曲线",
+      "description": "看你未来 N 年的财富走势 — 多账户合计、按月精确、含通胀调整、可叠加多方案对比。"
+    },
+    "banner": {
+      "title": "看 N 年后的曲线",
+      "body": "hover 看每月数字，下拉对比方案，设置里开通胀调整看真实购买力。"
+    },
+    "header": {
+      "endTotal": "期末预测总资产",
+      "start": "起始",
+      "horizonNet": "{horizon} 净变化"
+    },
+    "empty": {
+      "title": "先去添加账户与资金流",
+      "subtitle": "投影会基于真实账户余额、利率、和所有 workflow 计算未来曲线"
+    },
+    "compare": {
+      "label": "对比方案",
+      "placeholder": "选 1 个或多个方案对比…",
+      "selected": "已选 {count} 个",
+      "real": "真实",
+      "endTotal": "期末",
+      "netChange": "净变化",
+      "vsMain": "vs 主"
+    },
+    "chart": {
+      "legendTotal": "总资产",
+      "inflationOverlay": "实际购买力（按 {rate}% 年通胀折算）",
+      "monteCarloOverlay": "P10–P90 区间（{runs} 次蒙特卡洛 · 含波动 / 概率事件）"
+    },
+    "horizon": {
+      "monthUnit": "月",
+      "yearUnit": "年"
+    },
+    "stats": {
+      "totalInterest": "期内利息总和",
+      "totalInterestSub": "储蓄收益 + 贷款利息",
+      "netFlow": "期内净流入",
+      "netFlowSub": "收入 − 支出（不含转账与利息）",
+      "totalInflow": "期内总入账",
+      "totalInflowSub": "所有 INCOME 事件",
+      "totalOutflow": "期内总支出",
+      "totalOutflowSub": "所有 EXPENSE 事件"
+    },
+    "interestBreakdown": {
+      "title": "利息明细",
+      "subtitle": "每个账户对总利息的贡献 · {range}",
+      "rangeFull": "全期",
+      "rangeFirst12": "首年",
+      "rangeLast12": "末年",
+      "rangeFirst12Sub": "未来 12 个月",
+      "rangeLast12Sub": "horizon 末尾 12 个月（看复利成熟期）",
+      "yearOnly": "{years} 年",
+      "monthOnly": "{months} 个月",
+      "yearMonth": "{years} 年 {months} 个月",
+      "netLabel": "净利息合计",
+      "rangeMonths": "{count} 个月",
+      "annualizedTooltip": "按起始余额加权的平均年化净利率",
+      "annualizedLabel": "年化 ≈ {rate}",
+      "tagNet": "净",
+      "tagDebt": "debt"
+    },
+    "debt": {
+      "title": "贷款进度",
+      "repaid": "已还",
+      "remaining": "余"
+    }
+  },
+  "simulator": {
+    "head": {
+      "title": "步进沙盘",
+      "description": "按月一步步推演 — 暂停看每月细节、改账户余额、回退继续。实时验证你的财务规划。"
+    },
+    "banner": {
+      "title": "按月一步步推演",
+      "body": "可以暂停 / 改账户余额 / 单步看每月细节。和投影是同一引擎，但能交互。"
+    },
+    "labelCashflow": "模拟现金流",
+    "labelTotalWealth": "模拟总资产",
+    "duration": "模拟时长",
+    "start": "开始模拟",
+    "status": {
+      "idle": "就绪",
+      "running": "运行中",
+      "paused": "已暂停",
+      "done": "完成"
+    },
+    "noAccounts": {
+      "title": "先去添加账户与资金流",
+      "subtitle": "模拟器读取你当前的真实账户作为起点（不会修改原数据）"
+    },
+    "ribbon": {
+      "title": "账户余额",
+      "subtitle": "月末快照"
+    },
+    "events": {
+      "title": "本月事件",
+      "count": "{count} 条 · 入 {inflow} · 出 {outflow}"
+    },
+    "ready": "起始快照已就绪。点 ▶ 开始按月推进，或单步 ⏭ 看每月细节。",
+    "completion": {
+      "title": "模拟完成 · {months} 个月",
+      "modeCashflow": "现金流",
+      "modeWealth": "总资产",
+      "summary": "{mode}从 {start} 到 {end} · 净变化 {delta}"
+    }
+  },
+  "insights": {
+    "head": {
+      "title": "洞察",
+      "description": "自动识别冗余资金流和优化空间 — 现金流类别 / 月度趋势 / 一键策略建议。"
+    },
+    "banner": {
+      "title": "自动找出冗余 / 优化空间",
+      "body": "基于你的资金流和账户分布，给出现金流类别 / 月度趋势 / 一键策略建议。"
+    },
+    "stats": {
+      "monthlyInflow": "月度收入",
+      "monthlyInflowSub": "首月预测 · INCOME workflow + transaction",
+      "monthlyOutflow": "月度支出",
+      "monthlyOutflowSub": "首月预测 · EXPENSE workflow + transaction",
+      "monthlyNet": "月度净流入",
+      "monthlyNetSub": "收入 − 支出",
+      "savingsRate": "储蓄率",
+      "savingsRateSub": "净流入 / 月度收入"
+    },
+    "donut": {
+      "title": "支出分类（按 tag · 月度等价）",
+      "categoriesCount": "{count} 类",
+      "emptyTitle": "还没有带 tag 的支出 workflow",
+      "emptySub": "在 /flows 加几条支出 workflow 并打 tag，就能看分类"
+    },
+    "trend": {
+      "title": "月度收支趋势",
+      "empty": "暂无月度数据"
+    },
+    "tips": {
+      "title": "优化提示",
+      "subtitle": "基于当前账户配置 + 12 个月投影自动检测",
+      "noneTitle": "没发现明显的优化空间",
+      "noneSub": "添加更多账户 / workflow 后可获得针对性建议"
+    }
+  },
+  "export": {
+    "head": {
+      "title": "AI 优化",
+      "description": "复制场景到 ChatGPT / Claude，让它优化你的资金流，再粘回应用。低门槛、免 token、隐私可控。"
+    },
+    "banner": {
+      "title": "导出 markdown / YAML 给 AI 优化",
+      "body": "复制场景到 ChatGPT / Claude，让它帮你建议优化，再粘回应用。低门槛，免 token。"
+    },
+    "loop": {
+      "title": "AI 闭环优化（workflow YAML 互导）",
+      "subtitle": "复制 → 粘到 ChatGPT/Claude 让它优化资金流 → 把回复粘回来 → 我会校验 + 替换当前场景的 workflow 与一次性交易（账户不动）",
+      "copyPrompt": "复制 AI 优化提示词",
+      "copiedPrompt": "已复制提示词+YAML",
+      "copyTooltip": "复制完整提示词 + YAML，粘到 ChatGPT 直接用",
+      "applyReply": "粘贴 AI 回复 → 应用",
+      "noData": "暂无 workflow / 一次性交易可导出。先去 /flows 添加或 /cards 创建账户。",
+      "questionPlugged": "✓ 「想问 AI 什么？」里的内容会一起塞进优化提示词，AI 会针对你那条问题展开回答。",
+      "questionHint": "想让 AI 针对某个具体问题（如\"我该不该开 LEP\"）展开？在下方「想问 AI 什么？」写一句，会一起塞进提示词。"
+    },
+    "md": {
+      "title": "AI 友好导出",
+      "subtitle": "生成 markdown，复制粘贴给 ChatGPT / Claude",
+      "sectionsLabel": "包含的段落",
+      "transactionLimit": "最近多少条",
+      "horizonLabel": "预测时长",
+      "questionLabel": "想问 AI 什么？",
+      "questionPlaceholder": "如：我应该如何节税？我的资金配置是否合理？还有哪些政策红利我没用上？",
+      "preview": "预览",
+      "previewMeta": "{chars} 字符 · 约 {tokens} tokens",
+      "downloadMd": "下载 .md",
+      "copy": "复制",
+      "copied": "已复制",
+      "emptyHint": "# 暂无数据\n\n先去 /cards 添加账户与 /flows 添加资金流，然后回来生成报告.",
+      "copyError": "复制失败，请手动选中预览内容",
+      "copyError2": "复制失败 — 请手动选中页面再复制"
+    },
+    "horizonPresets": {
+      "1y": "1 年",
+      "3y": "3 年",
+      "10y": "10 年",
+      "15y": "15 年"
+    }
+  },
+  "settings": {
+    "head": {
+      "title": "设置",
+      "description": "个人资料 / 显示偏好 / 数据备份 — 通胀调整、wealthMode、JSON 导入导出。"
+    },
+    "banner": {
+      "title": "个人资料 + 显示偏好 + 数据备份",
+      "body": "法国身份让 AI 优化更准；通胀调整在显示偏好里；数据可一键导入 / 导出 JSON。"
+    },
+    "profile": {
+      "title": "个人资料",
+      "subtitle": "选填，用于 AI 导出更针对性的建议"
+    },
+    "display": {
+      "title": "显示偏好",
+      "subtitle": "影响所有页面的总资产计算口径"
+    },
+    "csv": {
+      "title": "银行 CSV 导入 / 对账",
+      "subtitle": "月度刷新余额 + 导入交易历史，让数据贴近现实"
+    },
+    "data": {
+      "title": "数据管理",
+      "subtitle": "JSON 导入 / 导出 / 清空"
+    },
+    "build": {
+      "version": "版本",
+      "storage": "存储位置",
+      "storageValue": "本地 IndexedDB",
+      "network": "网络",
+      "networkValue": "无后端 · 不上传"
+    }
+  }
+}

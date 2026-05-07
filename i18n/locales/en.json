@@ -1,0 +1,1108 @@
+{
+  "app": {
+    "name": "moneymap",
+    "tagline": "Your personal finance sandbox",
+    "version": "v0.1.0 (alpha)"
+  },
+  "nav": {
+    "home": "Home",
+    "cards": "Accounts",
+    "flows": "Cash flows",
+    "projection": "Projection",
+    "simulator": "Simulator",
+    "insights": "Insights",
+    "export": "Export",
+    "settings": "Settings",
+    "more": "More"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "loading": "Loading…",
+    "empty": "No data",
+    "close": "Close",
+    "confirm": "Confirm",
+    "search": "Search",
+    "select": "Select",
+    "required": "Required",
+    "optional": "Optional",
+    "notSet": "Not set",
+    "actions": "Actions",
+    "yes": "Yes",
+    "no": "No",
+    "next": "Next",
+    "back": "Back",
+    "done": "Done",
+    "reset": "Reset",
+    "retry": "Retry",
+    "manage": "Manage",
+    "manageArrow": "Manage →",
+    "copy": "Copy",
+    "copied": "Copied",
+    "download": "Download",
+    "upload": "Upload",
+    "import": "Import",
+    "export": "Export",
+    "from": "from",
+    "to": "to",
+    "to_arrow": "→",
+    "of": "/"
+  },
+  "scenario": {
+    "real": "Real ledger",
+    "simulation": "Simulation",
+    "realDesc": "Your actual ledger",
+    "simDesc": "Sandbox (doesn't affect real data)",
+    "menu": {
+      "title": "Scenarios",
+      "subtitle": "Each scenario has its own cash flows and transactions; accounts are shared",
+      "realBadge": "REAL",
+      "renameTooltip": "Rename",
+      "deleteTooltip": "Delete",
+      "newSandboxTooltip": "Blank sandbox — accounts shared, workflows not copied",
+      "newSandbox": "New sim",
+      "cloneCurrent": "Clone current"
+    },
+    "rename": {
+      "title": "Rename scenario",
+      "message": "Current name: {name}",
+      "placeholder": "New name",
+      "confirm": "Save"
+    },
+    "create": {
+      "title": "New simulation scenario",
+      "message": "Blank sandbox — accounts are shared across scenarios, workflows / transactions are not auto-copied",
+      "default": "New sim",
+      "placeholder": "e.g. mortgage what-if / pay off student loan early",
+      "confirm": "Create"
+    },
+    "clone": {
+      "title": "Clone current scenario",
+      "message": "Copy '{name}' workflows + transactions + DCA into a new scenario, edit independently",
+      "defaultSuffix": "copy",
+      "placeholder": "New scenario name",
+      "confirm": "Clone"
+    },
+    "remove": {
+      "title": "Delete scenario?",
+      "message": "'{name}' and all its workflows / one-off transactions / DCA plans will be permanently deleted. Accounts and tags are not affected.",
+      "confirm": "Delete",
+      "cancel": "Cancel"
+    }
+  },
+  "goals": {
+    "title": "Wealth goals",
+    "subtitle": "See how far you are from each target; when off-track, get a 'save extra X/month' suggestion",
+    "new": "New goal",
+    "emptyTitle": "No goals yet",
+    "emptyExample": "e.g. '€100k by 30', '€500k before retiring at 45'",
+    "monthsRemaining": "{months} months left",
+    "expired": "Past due",
+    "projectedAt": "On target date, projected",
+    "shortBy": "short by",
+    "needExtraMonthly": "Save extra {amount}/month",
+    "exceedBy": "Exceeds by {amount}",
+    "horizonTooShort": "Projection horizon doesn't reach this target date — extend the horizon to see",
+    "statusOnTrack": "On track",
+    "statusBehind": "Falling behind",
+    "statusMissed": "Off target"
+  },
+  "display": {
+    "modeTitle": "Net worth display",
+    "modeSubtitle": "'Cash flow' excludes debt; 'Net worth' includes debt = true equity",
+    "cashflowMode": "Cash flow (excl. debt)",
+    "totalMode": "Net worth (incl. debt)",
+    "inflationTitle": "Show real purchasing power (inflation-adjusted)",
+    "inflationSubtitle": "Adds a dashed grey overlay on the projection — 'what this money will actually buy in N years'",
+    "inflationRate": "Annual inflation",
+    "inflationLow": "0%",
+    "inflationMid": "2% (Eurozone target)",
+    "inflationHigh": "8%",
+    "preset15": "1.5% historical",
+    "preset20": "2% ECB target",
+    "preset25": "2.5%",
+    "preset30": "3% elevated",
+    "preset50": "5% high inflation"
+  },
+  "tagPicker": {
+    "inputPlaceholder": "Type and press enter…",
+    "createTag": "Press enter to create '{name}'"
+  },
+  "donutChart": {
+    "perBucket": "spend in this bucket / month",
+    "monthlyTotal": "Total monthly spend"
+  },
+  "sankeyChart": {
+    "perMonthSuffix": "/mo"
+  },
+  "moneyInput": {
+    "parseError": "Can't parse"
+  },
+  "ratePill": {
+    "tooltip": "Gross {gross} − tax {tax} → net {net}",
+    "netSuffix": "{rate} net"
+  },
+  "simControls": {
+    "stepBack": "Step back one month",
+    "pause": "Pause",
+    "play": "Play",
+    "stepForward": "Step forward",
+    "reset": "Reset",
+    "speedStep": "Step",
+    "speedNormal": "Normal",
+    "speedFast": "Fast"
+  },
+  "eventLog": {
+    "empty": "No events this month",
+    "redirectedTooltip": "Original target {name} is set; auto-redirected to current account",
+    "redirectedBadge": "↪ redirected",
+    "sourceWorkflow": "recurring",
+    "sourceTransaction": "one-off",
+    "interestLabel": "End-of-month interest",
+    "externalAccount": "external",
+    "unknownAccount": "unknown"
+  },
+  "transactionListItem": {
+    "kindIncome": "Income",
+    "kindExpense": "Expense",
+    "kindTransfer": "Transfer",
+    "fallbackLabel": "Transaction",
+    "unknownAccount": "unknown account",
+    "externalAccount": "external"
+  },
+  "accountSelect": {
+    "searchPlaceholder": "Search accounts, bank, type…",
+    "placeholder": "Pick an account…",
+    "emptyFilter": "No matching account",
+    "mirrorTag": "reserved",
+    "deletedParent": "deleted parent account",
+    "noCardLabel": "—"
+  },
+  "workflowListItem": {
+    "tooltipPause": "Pause",
+    "tooltipEnable": "Enable",
+    "externalAccount": "external",
+    "unknownAccount": "unknown"
+  },
+  "monthlyBars": {
+    "tooltipInflow": "in",
+    "tooltipOutflow": "out",
+    "tooltipNet": "net",
+    "legendInflow": "Inflow",
+    "legendOutflow": "Outflow"
+  },
+  "lineChart": {
+    "tooltipSinceStart": "since start",
+    "tooltipReal": "Real:",
+    "tooltipRealTitle": "Inflation-adjusted real purchasing power",
+    "compareDefault": "Compare {n}"
+  },
+  "pageGuideBanner": {
+    "closeAria": "Close guide"
+  },
+  "installBanner": {
+    "title": "Add to home screen / desktop",
+    "subtitle": "One-tap launch, works offline, closer to a native app",
+    "dismissTooltip": "Not now",
+    "install": "Install"
+  },
+  "yamlImport": {
+    "title": "Import AI-optimized YAML",
+    "subtitle": "Diff against current workflows by id → marks added / modified / removed + AI rationale. Accounts, cards, and tags are never touched.",
+    "maximizeTooltip": "Maximize",
+    "minimizeTooltip": "Exit maximize",
+    "closeTooltip": "Close",
+    "pastePlaceholder": "Paste the full YAML (```yaml fence markers OK — they're stripped automatically)...",
+    "added": "Added",
+    "modified": "Modified",
+    "removed": "Removed",
+    "unchanged": "Unchanged",
+    "txReplacement": "One-off transactions: replace {old} → {new}",
+    "tabList": "Change list",
+    "tabSankey": "Flow diff",
+    "tabProjection": "Curve diff",
+    "horizonLabel": "Compare horizon",
+    "horizon3y": "3y",
+    "horizon5y": "5y",
+    "horizon10y": "10y",
+    "horizon15y": "15y",
+    "endDelta": "End delta: {amount}",
+    "sankeyCurrent": "Current",
+    "sankeyAfter": "After AI optimization",
+    "sankeyEmpty": "No connections to draw",
+    "projectionEmpty": "No account data to compute",
+    "projectionAfter": "After AI optimization",
+    "legendOldEnd": "Current end",
+    "legendNewEnd": "AI-optimized end",
+    "warningsTitle": "Parse warnings:",
+    "repaste": "← Re-paste",
+    "parseButton": "Parse + preview changes",
+    "parsing": "Parsing…",
+    "applyButton": "Confirm apply",
+    "applying": "Applying…",
+    "noActiveScenario": "No active scenario",
+    "triggerParentMissing": "Workflow '{name}' has triggered_by parent '{parentId}' not found in the new scenario",
+    "aiRationaleTag": "[AI rationale]",
+    "toastApplied": "Applied",
+    "toastDetail": "+{added} mod {modified} −{removed}",
+    "kindIncome": "Income",
+    "kindExpense": "Expense",
+    "kindTransfer": "Transfer",
+    "enabledOn": "Enabled",
+    "enabledOff": "Disabled",
+    "scheduleMonthly": "Monthly on day {day}",
+    "scheduleQuarterly": "Quarterly · month {month} day {day}",
+    "scheduleYearly": "Yearly on {month}/{day}",
+    "scheduleCustom": "Custom dates ({n})",
+    "scheduleTriggered": "→ triggered by {name}",
+    "amountPercentParent": "parent",
+    "amountPercentSource": "source balance",
+    "fieldName": "Name",
+    "fieldKind": "Type",
+    "fieldEnabled": "Enabled",
+    "fieldSchedule": "Schedule",
+    "fieldAmount": "Amount",
+    "fieldFrom": "from",
+    "fieldTo": "to",
+    "fieldTags": "tags",
+    "fieldStartDate": "Start date",
+    "fieldEndDate": "End date",
+    "fieldVolatility": "Volatility",
+    "fieldProbability": "Probability",
+    "emptyTagsValue": "(none)",
+    "externalAccount": "external"
+  },
+  "coachMarks": {
+    "counter": "{current} / {total} · onboarding tips",
+    "skipAll": "Skip all",
+    "prev": "Previous",
+    "next": "Next",
+    "gotIt": "Got it",
+    "step1Title": "This is your curve",
+    "step1Body": "Hover for monthly numbers. The horizon below toggles 1 / 5 / 15 years to see different time spans.",
+    "step2Title": "See the impact of a decision",
+    "step2Body": "Wondering 'how much does saving an extra €500/mo for 5 years matter'? Use the 'Compare scenarios' dropdown at the top to overlay another scenario on the curve.",
+    "step3Title": "Edit your cash flows",
+    "step3Body": "Go to 'Cash flows' from the top menu to edit monthly salary / rent / savings plans — the curve updates live. Account balances are in 'Accounts'."
+  },
+  "quickReconcile": {
+    "title": "Reconcile today",
+    "subtitle": "Type each account's latest real balance · empty / unchanged are skipped",
+    "accountCount": "{count} accounts",
+    "currentBalance": "Now:",
+    "changedSummary": "Will update {count} accounts",
+    "noChanges": "No changes",
+    "savingLabel": "Saving…",
+    "applyButton": "Apply",
+    "savedToast": "Balances updated",
+    "savedToastDetail": "{count} accounts reconciled"
+  },
+  "horizonSelector": {
+    "preset6m": "6m",
+    "preset1y": "1y",
+    "preset3y": "3y",
+    "preset5y": "5y",
+    "preset15y": "15y",
+    "monthSuffix": "mo",
+    "customLabel": "Custom",
+    "customMonths": "{n} mo"
+  },
+  "uncertaintyControls": {
+    "title": "Uncertainty",
+    "subtitle": "Projection picks ±X% volatility + trigger probability and draws the P10–P90 band",
+    "randomBadge": "stochastic",
+    "volatility": "Volatility",
+    "probability": "Trigger probability",
+    "volatility0": "Amount is the same every time",
+    "volatility5": "Slight variation (utility bills)",
+    "volatility15": "Normal variation (bonuses / side hustle)",
+    "volatility30": "Larger variation (freelance income)",
+    "volatilityHigh": "Highly volatile (startup / investment dividends)",
+    "probability100": "Fires every period",
+    "probability80": "High probability (e.g. December bonus)",
+    "probability30": "Occasional (quarterly dividend)",
+    "probability10": "Rare (unemployment / medical emergency)",
+    "probabilityLow": "Very rare event"
+  },
+  "lifeEvent": {
+    "title": "Life event",
+    "subtitle": "One-click translates a major life event into a few workflows — then /projection shows the impact",
+    "back": "Back",
+    "previewTitle": "Will create:",
+    "applyButton": "Apply ({count})",
+    "applyingLabel": "Applying…",
+    "scheduleMonthly": "· monthly on day {day}",
+    "scheduleYearly": "· yearly on {month}/{day}",
+    "scheduleOnce": "· one-off ({date})",
+    "toastTitle": "Life event applied",
+    "toastDetail": "{title} · created {count} workflows"
+  },
+  "goalEdit": {
+    "editTitle": "Edit goal",
+    "newTitle": "New goal",
+    "subtitle": "How much you want by a given date — the projection draws a reference line and calculates the monthly gap",
+    "name": "Name",
+    "namePlaceholder": "e.g. €100k by age 30",
+    "emoji": "Emoji (optional)",
+    "target": "Target amount",
+    "date": "Target date",
+    "savingLabel": "Saving…",
+    "savedToast": "Goal updated",
+    "createdToast": "Goal created",
+    "deletedToast": "Goal deleted"
+  },
+  "workflowSourceSelect": {
+    "searchPlaceholder": "Search workflow…",
+    "placeholder": "Pick another workflow as trigger source…",
+    "chainBadge": "chained",
+    "chainTooltip": "This one is itself a child flow. Picking it as trigger source creates a chain.",
+    "disabledBadge": "disabled",
+    "emptyFilter": "No matching workflow",
+    "empty": "No workflows available — create one first, then you can pick it as a trigger source here.",
+    "kindIncome": "Income",
+    "kindExpense": "Expense",
+    "kindTransfer": "Transfer"
+  },
+  "flowTemplate": {
+    "editTitle": "Edit template",
+    "newTitle": "Savings split template",
+    "editSub": "Edits parent + triggered children together — applied as one synced update",
+    "newSub": "One-shot: 1 parent flow + N triggered children",
+    "parentTitle": "Parent flow",
+    "kindIncome": "Income",
+    "kindExpense": "Expense",
+    "kindTransfer": "Transfer",
+    "name": "Name",
+    "namePlaceholder": "e.g. salary / mortgage / monthly spend",
+    "monthlyAmount": "Monthly amount",
+    "monthlyAmountPlaceholder": "e.g. 4200",
+    "dayOfMonth": "Day of month",
+    "daySuffix": "",
+    "startDate": "Start date",
+    "fromAccount": "Source account",
+    "fromAccountPlaceholder": "Debit from where?",
+    "toIncomeAccount": "Destination account",
+    "toAccount": "Target account",
+    "toAccountPlaceholder": "Credit to where?",
+    "splitsTitle": "Children ({count})",
+    "percentTotalPerfect": "Total exactly 100%",
+    "percentTotalOver": "Percentages exceed 100%",
+    "percentTotalUnder": "{pct}% left in source account",
+    "percentTotalLabel": "{pct}% allocated",
+    "fixedTotal": "· fixed {amount}",
+    "splitNumber": "Child {n}",
+    "amountModeLabel": "Amount mode",
+    "amountModePercent": "By percent %",
+    "amountModeFixed": "Fixed amount €",
+    "ratioLabel": "Percentage (%)",
+    "amountLabel": "Amount",
+    "splitNameLabel": "Name",
+    "splitNamePlaceholder": "e.g. savings",
+    "useRemainderTooltipDone": "Other children already absorb the full parent amount",
+    "useRemainderTooltipOk": "Set as: parent − other children estimate = remainder (fixed mode)",
+    "useRemainderLabel": "Fill with remainder",
+    "splitTargetLabel": "Target",
+    "splitTargetPlaceholder": "Transfer to where?",
+    "splitExternalLabel": "External expense (no account)",
+    "splitExternalCheckbox": "External expense (e.g. tax / credit card / external vendor)",
+    "splitTagsLabel": "Tags",
+    "estimateMonthly": "Estimated monthly:",
+    "estimateOfParent": "≈ {pct}% of parent",
+    "addSplit": "Add a child",
+    "previewWillUpdate": "Will update",
+    "previewWillCreate": "Will create",
+    "previewParentUnnamed": "(unnamed)",
+    "previewMonthlyDay": "· day {day} ·",
+    "previewSplitTriggered": "· when triggered",
+    "previewPercentLine": "{pct}% × trigger amount",
+    "previewFixedLine": "fixed {amount}",
+    "deleteGroup": "Delete entire group",
+    "applyButtonCreate": "Apply (create {count})",
+    "applyButtonSave": "Save",
+    "removeGroupTitle": "Delete entire group?",
+    "removeGroupMessage": "'{name}' and its {count} children will all be deleted.",
+    "removeConfirm": "Delete",
+    "removeKeep": "Keep",
+    "splitDefaultSavings": "Savings",
+    "splitDefaultInvest": "Investment",
+    "defaultParentName": "Salary",
+    "splitFallbackName": "{parent} child"
+  },
+  "workflowEdit": {
+    "editTitle": "Edit cash flow",
+    "newTitle": "New cash flow",
+    "subtitle": "Recurring income / expense / transfer",
+    "name": "Name",
+    "namePlaceholder": "e.g. salary / mortgage / savings split",
+    "step1": "① Type",
+    "kindIncome": "Income",
+    "kindExpense": "Expense",
+    "kindTransfer": "Transfer",
+    "step2": "② Schedule",
+    "scheduleMonthly": "Monthly",
+    "scheduleQuarterly": "Quarterly",
+    "scheduleYearly": "Yearly",
+    "scheduleTriggered": "Triggered by another flow",
+    "dayOfMonth": "Day",
+    "daySuffix": "",
+    "monthInQuarter": "Month in quarter",
+    "month1": "1st month",
+    "month2": "2nd month",
+    "month3": "3rd month",
+    "yearlyMonth": "Month",
+    "monthSuffix": "",
+    "yearlyDay": "Day",
+    "triggerSource": "Trigger source",
+    "triggerHint": "Pick a monthly / quarterly / yearly workflow as parent. When the parent fires, this one fires too (amount can be fixed or a percentage of the parent).",
+    "step3": "③ Amount",
+    "amountFixed": "Fixed amount",
+    "amountPercent": "Percentage",
+    "amountFixedPlaceholder": "e.g. 800 or 1000+200",
+    "amountFixedHint": "Math expressions OK (+ − × ÷)",
+    "percentLabel": "Percentage",
+    "percentBasis": "Based on",
+    "basisTrigger": "Trigger amount",
+    "basisSourceBalance": "Source account balance",
+    "basisTriggerWarning": "ℹ️ 'Trigger amount' requires schedule = 'Triggered by another flow' — uses the parent's amount as the base.",
+    "basisSourceBalanceHint": "ℹ️ 'Source balance' takes 'whatever is in the source account at trigger time' × percentage. e.g. sweep 20% of your current account into Livret A every month — more in the account = more saved.",
+    "fromAccount": "Source account",
+    "toIncomeAccount": "Destination account",
+    "toAccount": "Target account",
+    "redirectTitle": "Auto-redirect once target is set",
+    "redirectHintNoTarget": "Once the target account hits zero (debt) or its ceiling (savings), reroute the monthly contribution to another account",
+    "redirectHintNoAccount": "Reroute once target is zeroed or capped",
+    "redirectHintDebt": "Once the loan is paid off, monthly contribution auto-reroutes to a backup account",
+    "redirectHintCeiling": "Once {name} hits {ceiling}, overflow auto-redirects",
+    "redirectHintGeneric": "Reroute once target is set (zeroed / capped). Current type may not trigger.",
+    "redirectPlaceholder": "Pick the redirect target…",
+    "startDate": "Start date",
+    "endDate": "End date (optional)",
+    "uncertaintyTitle": "Uncertainty",
+    "uncertaintySub": "Add volatility / probability and the projection draws a P10–P90 band",
+    "randomBadge": "stochastic",
+    "volatility": "Volatility",
+    "volatility0": "Amount is the same every time",
+    "volatility5": "Slight variation (utility bills)",
+    "volatility15": "Normal variation (bonuses / side hustle)",
+    "volatility30": "Larger variation (freelance income)",
+    "volatilityHigh": "Highly volatile (startup / investment dividends)",
+    "probability": "Trigger probability",
+    "probability100": "Fires every period",
+    "probability80": "High probability (e.g. December bonus)",
+    "probability30": "Occasional (quarterly dividend)",
+    "probability10": "Rare (unemployment / medical emergency)",
+    "probabilityLow": "Very rare event",
+    "tags": "Tags",
+    "notes": "Notes",
+    "enabled": "Enabled",
+    "enabledSub": "When off, won't appear in projection or trigger chain",
+    "removeTitle": "Delete cash flow?",
+    "removeMessage": "'{name}' will be deleted. One-off transactions that already fired aren't affected.",
+    "removeConfirm": "Delete",
+    "removeKeep": "Keep"
+  },
+  "transactionEdit": {
+    "editTitle": "Edit transaction",
+    "newTitle": "New transaction",
+    "subtitle": "One-off income / expense / transfer",
+    "kindLabel": "Type",
+    "kindIncome": "Income",
+    "kindExpense": "Expense",
+    "kindTransfer": "Transfer",
+    "amountLabel": "Amount",
+    "amountHint": "Math expressions OK (+ − × ÷)",
+    "amountPlaceholder": "e.g. 800 or 1000-200",
+    "fromAccount": "Source account",
+    "toIncomeAccount": "Destination account",
+    "toAccount": "Target account",
+    "dateLabel": "Date",
+    "labelLabel": "Label",
+    "labelPlaceholder": "e.g. May salary / Carrefour / rent",
+    "tagsLabel": "Tags",
+    "noteLabel": "Notes",
+    "removeTitle": "Delete transaction?",
+    "removeMessage": "This will roll back account balances and can't be undone.",
+    "removeConfirm": "Delete",
+    "removeKeep": "Keep"
+  },
+  "profile": {
+    "info": "All fields optional. Filled fields are used by the AI export to make suggestions more relevant to your actual situation.",
+    "statusLabel": "French status",
+    "aeCategory": "Business category",
+    "aeCategoryPlaceholder": "Pick category…",
+    "birthYear": "Birth year",
+    "birthYearPlaceholder": "e.g. 1990",
+    "marital": "Marital status",
+    "maritalPlaceholder": "Pick status…",
+    "children": "Number of children",
+    "freeNote": "Notes / free-form",
+    "freeNotePlaceholder": "Anything you'd want the AI to know (just bought a place, recent unemployment gap, planning a baby next year…)",
+    "statusFilled": "AI export will include filled fields",
+    "statusEmpty": "Empty — AI export will skip the Profile section",
+    "status": {
+      "particulier": "Individual (Particulier)",
+      "salarie": "Employee (Salarié)",
+      "autoEntrepreneur": "Auto-entrepreneur",
+      "freelanceBnc": "Freelance BNC",
+      "gerantSarl": "Manager (Gérant SARL)",
+      "tns": "Self-employed (TNS)",
+      "etudiant": "Student (Étudiant)",
+      "retraite": "Retired (Retraité)",
+      "other": "Other"
+    },
+    "aeCat": {
+      "bicVente": "BIC · Goods sales",
+      "bicServices": "BIC · Business services",
+      "bnc": "BNC · Liberal profession"
+    },
+    "maritalOpt": {
+      "celibataire": "Single (Célibataire)",
+      "pacse": "PACS (Pacsé)",
+      "marie": "Married (Marié)",
+      "divorce": "Divorced (Divorcé)",
+      "veuf": "Widowed (Veuf)"
+    }
+  },
+  "csvImport": {
+    "info": "Export CSV from your bank, pick the target account, auto-detected format (Boursorama / BNP / N26 etc). Files are parsed locally, never uploaded.",
+    "importTitle": "Import CSV",
+    "noAccountsHint": "Create an account first",
+    "importHint": "Parse recent transactions + suggest balance",
+    "monthlyReconcile": "Monthly reconcile",
+    "previewTitle": "CSV import preview",
+    "previewMeta": "Detected: {dialect} · {count} transactions",
+    "previewParseFails": "· {count} rows failed to parse",
+    "targetAccount": "Import into account",
+    "dateRange": "Date range",
+    "newBalance": "Update balance (recommended)",
+    "newBalancePlaceholder": "New balance",
+    "newBalanceHint": "CSV has no 'current balance' field — copy it from your bank app and paste here.",
+    "txPreview": "Transaction preview (latest 20)",
+    "alsoImportTx": "Also save transactions as 'one-off records'",
+    "alsoImportTxSub": "Keeps an audit trail. The projection isn't affected (balance is overridden).",
+    "apply": "Apply",
+    "parseError": "Couldn't parse CSV: {msg}",
+    "importLabel": "CSV import",
+    "reconcileNoAccounts": "Add accounts to enable reminders",
+    "reconcileToday": "Reconciled today",
+    "reconcileDays": "Last reconciled {days} days ago",
+    "reconcileWeek": "Reconciled {days} days ago — refresh this week",
+    "reconcileOverdue": "{days} days since last reconcile — strongly suggest refreshing"
+  },
+  "accountEdit": {
+    "editTitle": "Edit account",
+    "newTitle": "New account",
+    "subtitle": "Pick a template to auto-fill rate + ceiling for French account types",
+    "usageLabel": "Use",
+    "independentTitle": "Independent account",
+    "independentSub": "Has its own balance, accrues interest independently",
+    "mirrorTitle": "Reserved funds",
+    "mirrorSub": "Mental bucket — not double-counted in net worth",
+    "usageLockedHint": "Existing accounts can't switch between modes — create a new one instead",
+    "mirrorExample": "e.g. ring-fence €5,000 in your TR Cash for quarterly URSSAF — money physically stays in TR Cash; this account is just a 'mental bucket' so you don't accidentally spend it.",
+    "mirrorParentLabel": "Linked to",
+    "mirrorParentPlaceholder": "Pick a parent account from this card",
+    "mirrorParentSearch": "Search accounts…",
+    "mirrorParentEmpty": "No matching account",
+    "mirrorParentNoOptions": "No eligible parent on this card yet — create an independent account on the same card first",
+    "mirrorParentHint": "Reserved funds can only link to accounts on the same card — physically the same money",
+    "templatesLabel": "Account templates",
+    "nameLabel": "Account name",
+    "namePlaceholder": "e.g. Compte courant",
+    "typeLabel": "Type",
+    "balanceMirrorLabel": "Reserved amount",
+    "balanceLabel": "Current balance",
+    "balanceHint": "Math expressions OK (+ − × ÷)",
+    "balanceMirrorPlaceholder": "How much is already reserved (default 0, accumulates via workflow)",
+    "balancePlaceholder": "e.g. 1500 or 1000+500",
+    "balanceMirrorSub": "This is the 'already-reserved' portion; usually 0 to start, then accumulated by monthly workflow.",
+    "annualRateLabel": "Annual rate (%)",
+    "taxOnInterestTitle": "Tax interest",
+    "taxOnInterestSub": "Only positive interest (yield) is taxed — loan interest isn't",
+    "taxRateLabel": "Tax rate (%)",
+    "grossRate": "Gross rate",
+    "taxRow": "Tax",
+    "netRate": "Net rate",
+    "yearlyNet": "After-tax interest, 12 months",
+    "ceilingLabel": "Regulatory ceiling (optional)",
+    "ceilingPlaceholder": "No ceiling",
+    "removeCeiling": "Remove ceiling",
+    "reserveTargetLabel": "Target amount (optional)",
+    "reserveTargetPlaceholder": "Amount you want to reserve",
+    "removeReserveTarget": "Remove target",
+    "reserveDeadlineLabel": "Deadline (optional)",
+    "removeReserveDeadline": "Remove deadline",
+    "reserveDeadlinePlaceholder": "Pick a date",
+    "reserveDeadlineHint": "Nothing happens automatically at the deadline — it's just a reminder. To distribute or zero out monthly, configure a workflow in 'Cash flows'.",
+    "notesLabel": "Notes",
+    "removeTitle": "Delete account?",
+    "removeMessageNoChildren": "'{name}' will be permanently deleted. Can't be undone.",
+    "removeMessageWithChildren": "'{name}' and the {count} reserved-funds account(s) linked to it will be permanently deleted. Can't be undone.",
+    "removeConfirm": "Delete",
+    "removeKeep": "Keep"
+  },
+  "cardEdit": {
+    "editTitle": "Edit bank card",
+    "newTitle": "New bank card",
+    "subtitle": "A card can hold many sub-accounts",
+    "preview": "Preview",
+    "bankPresets": "Bank templates",
+    "name": "Display name",
+    "namePlaceholder": "e.g. BNP main card",
+    "bank": "Bank brand (optional)",
+    "bankPlaceholder": "e.g. BNP Paribas",
+    "monogram": "Initials",
+    "monogramHint": "3 letters max",
+    "color": "Card color",
+    "notes": "Notes",
+    "notesPlaceholder": "Free-form notes…",
+    "previewName": "New card",
+    "removeTitle": "Delete bank card?",
+    "removeMessage": "All sub-accounts under '{name}' will be deleted too, and can't be undone.",
+    "removeConfirm": "Delete",
+    "removeKeep": "Keep"
+  },
+  "dataManagement": {
+    "info": "Data lives in this device's browser. Export a JSON file for backup or to restore on another device.",
+    "exportTitle": "Export JSON",
+    "exportSub": "Download a full data snapshot",
+    "importTitle": "Import JSON",
+    "importSub": "Overwrites current data",
+    "wipeTitle": "Wipe all data",
+    "wipeSub": "Irreversible",
+    "importConfirmTitle": "Import will overwrite current data",
+    "importConfirmMsg": "'{filename}' will replace all current accounts, cash flows, transactions, profile. Export the current data first as backup.",
+    "importConfirm": "Confirm import",
+    "demoLabel": "A 'demo dataset' is currently loaded (demo only — can be cleared without affecting your own data)",
+    "demoClearing": "Clearing…",
+    "demoClear": "Clear demo data",
+    "wipeConfirmTitle": "Wipe all local data?",
+    "wipeConfirmMsg": "All bank cards, accounts, tags, cash flows, transactions, profile will be permanently deleted. Export JSON first as backup.",
+    "wipeConfirm": "Wipe",
+    "parseError": "Couldn't parse JSON: {msg}",
+    "importError": "Import failed: {msg}"
+  },
+  "accountListItem": {
+    "mirrorBadge": "Reserved",
+    "mirrorTypeLabel": "Reserved funds",
+    "mirrorRelated": "linked to {name}",
+    "mirrorPercent": "{pct}% complete",
+    "deadlineExpired": "{days}d past due",
+    "deadlineToday": "Due today",
+    "deadlineWithin": "{days} days left",
+    "deadlineUntil": "by {date}",
+    "ceilingProgress": "{pct}% of cap",
+    "reserved": "Reserved",
+    "available": "Available"
+  },
+  "stats": {
+    "totalWealth": "Net worth",
+    "monthlyNet": "Net this month",
+    "projection12m": "12-month projection",
+    "earnedYTD": "Earned YTD",
+    "savedYTD": "Saved YTD"
+  },
+  "pwa": {
+    "newVersion": "New version available",
+    "refresh": "Refresh now",
+    "later": "Later"
+  },
+  "wizard": {
+    "stepBadge": "Step {current} / {total} · {title}",
+    "loadDemo": "Try the full demo",
+    "loadingDemo": "Loading…",
+    "skipToCurve": "Skip to the curve →",
+    "prev": "Back",
+    "next": "Next",
+    "buildingModel": "Building model…",
+    "seeCurve": "See the curve",
+    "stepTitles": {
+      "pickTemplate": "Pick a starting point",
+      "tuneNumbers": "Tune the numbers",
+      "pickHorizon": "Pick a horizon"
+    },
+    "step0": {
+      "title1": "What's your situation ",
+      "titleHighlight": "right now",
+      "title2": "?",
+      "subtitle": "Pick the closest match — next step lets you tweak the actual numbers. Everything is editable later."
+    },
+    "step1": {
+      "title1": "What are your ",
+      "titleHighlight": "monthly numbers",
+      "title2": "?",
+      "subtitle": "Rough estimates work — no need to be precise. Template defaults are filled in; adjust as you like.",
+      "monthlyIncome": "Monthly income (gross or net, your call)",
+      "monthlyIncomeHint": "Salary + side hustles + other recurring income",
+      "monthlyRent": "Monthly rent / mortgage",
+      "monthlyRentHint": "Includes building fees, insurance, utilities",
+      "monthlyLiving": "Monthly living expenses",
+      "monthlyLivingHint": "Food / transport / subscriptions / daily",
+      "cashBalance": "Current account balance",
+      "cashBalanceHint": "What's in the bank card you actually use",
+      "savingsBalance": "Existing savings (Livret A etc.)",
+      "savingsBalanceHint": "Livret A / LDDS / regular savings combined",
+      "estimatedMonthly": "💡 Estimated monthly net:",
+      "negativeHint": "negative — better double-check the numbers"
+    },
+    "step2": {
+      "title1": "What do you want to ",
+      "titleHighlight": "model",
+      "title2": "?",
+      "subtitle": "Pick a horizon and the curve appears. You can change it any time.",
+      "horizonLabel": "Looking how far out",
+      "questionsLabel": "Suggested questions (clicking sets the matching horizon)",
+      "q1": "How much can I save in 1 year?",
+      "q2": "Can I buy a place in 5 years?",
+      "q3": "Retirement plan in 15 years?",
+      "previewTitle": "About to build your sandbox:",
+      "previewCard": "· 1 bank card + {count} accounts",
+      "previewWorkflows": "· {count} monthly cash flows",
+      "previewHorizon": "· {horizon} net-worth curve ahead"
+    }
+  },
+  "onboarding": {
+    "label": "Start here",
+    "title1": "What do you want to ",
+    "titleHighlight": "model",
+    "title2": "?",
+    "subtitle": "Pick a starting point in 1 minute → accounts and cash flows are auto-built → see a 5-year curve right away. Tweak any number later.",
+    "modeling": "Building model…",
+    "oneClick": "One-click setup",
+    "noUpload": "Data stays in your browser — never uploaded.",
+    "skipBlank": "Start blank →",
+    "whatIsThis": "What is this",
+    "whatIsThisBody": "A 'next N years' wealth sandbox for people with multiple accounts and complex tax situations — no bank link, 5 minutes to model, 30 seconds to see changes. Plug in salary, mortgage, savings plans, see what 5 / 10 / 15 years out looks like.",
+    "tagPrivacy": "✓ Nothing uploaded",
+    "tagFR": "✓ French rates baked in (PFU 30% / Livret A 3%…)",
+    "tagMC": "✓ Monte Carlo with uncertainty bands"
+  },
+  "dashboard": {
+    "subtitleCards": "{count} cards",
+    "subtitleAccounts": "{count} accounts",
+    "seeProjection": "See the curve",
+    "runSim": "Run simulation",
+    "getInsights": "Get suggestions",
+    "accountsOverview": "Accounts overview",
+    "comptesCount": "{count} sub-accounts"
+  },
+  "cards": {
+    "head": {
+      "title": "Accounts",
+      "description": "Manage your bank cards and sub-account balances — supports 11 French account types (Livret A / LDDS / LEP / PEA / Assurance vie / DEBT…) plus reserved-funds envelopes."
+    },
+    "banner": {
+      "title": "Track your cards and account balances",
+      "body": "One card can hold multiple sub-accounts (current / Livret A / LDDS / PEA…). Balances only — no bank link."
+    },
+    "reserveHint": {
+      "title": "Freelancer tip",
+      "body": "Add 'reserved funds' to a parent account to ring-fence URSSAF / VAT / yearly taxes — money is not double-counted in net worth, and you always know what's actually free to spend. Just pick 'Reserved funds' when creating a new account."
+    },
+    "list": {
+      "title": "Bank cards",
+      "totalsLine": "{count} cards · net worth {total}",
+      "addCard": "New card"
+    },
+    "empty": {
+      "title": "No cards yet",
+      "subtitle": "Start from a template (BNP / Boursorama / Revolut…) or build your own. One card holds many sub-accounts.",
+      "cta": "Add your first card"
+    },
+    "subAccounts": {
+      "title": "Sub-accounts of {name}",
+      "subtitle": "{count} accounts · card total {total}",
+      "editCard": "Edit card",
+      "addAccount": "New account"
+    },
+    "subAccountsEmpty": {
+      "title": "No sub-accounts on this card yet",
+      "subtitle": "Pick a French template (Livret A / LDDS / PEA…) for one-tap setup",
+      "cta": "Add the first account"
+    },
+    "reserveCta": "Add reserved funds to '{name}'",
+    "reconcile": {
+      "tooltip": "Update all account balances at once",
+      "label": "Reconcile today"
+    }
+  },
+  "flows": {
+    "head": {
+      "title": "Cash flows",
+      "description": "Define recurring monthly / quarterly / yearly cash flows. e.g. salary in → auto-route 8% to Livret A → overflow rolls to PEA."
+    },
+    "banner": {
+      "title": "Set up recurring cash flows",
+      "body": "Example: salary lands on the 5th + auto-route 30% to Livret A. Once set, the projection curve calculates the future for you."
+    },
+    "tabs": {
+      "workflows": "Cash flows",
+      "transactions": "One-off transactions"
+    },
+    "actions": {
+      "lifeEvent": "Life event",
+      "lifeEventTooltip": "Major life events → workflow (job loss / new baby / home purchase…)",
+      "template": "Template",
+      "templateShortcut": "shortcut",
+      "templateTooltip": "One-tap setup: salary + N proportional splits",
+      "newWorkflow": "New cash flow",
+      "newTransaction": "New transaction",
+      "newShort": "New"
+    },
+    "noAccounts": {
+      "title": "Add accounts first",
+      "subtitle": "Cash flows and transactions need at least one account as source or target",
+      "cta": "Go to accounts"
+    },
+    "view": {
+      "list": "List",
+      "sankey": "Flow chart"
+    },
+    "wfEmpty": {
+      "title": "No cash-flow rules yet",
+      "subtitle": "e.g. 'salary on the 1st of each month', 'on trigger send 30% to Livret A', 'URSSAF every quarter'",
+      "cta": "Add the first one"
+    },
+    "txEmpty": {
+      "title": "No one-off transactions",
+      "subtitle": "Manually log a single income, expense, or transfer between accounts",
+      "cta": "Add the first one"
+    },
+    "sankeyEmpty": {
+      "title": "No connections to draw yet",
+      "subtitle": "Enable at least one INCOME / EXPENSE / TRANSFER workflow, or fix account references"
+    },
+    "sankeyHint": "All amounts are normalized to monthly equivalents (quarterly ÷ 3, yearly ÷ 12, triggered flows follow the parent). Hover any flow to highlight that workflow.",
+    "groups": {
+      "income": "Income & splits",
+      "transfer": "Transfers",
+      "expense": "Expenses",
+      "disabled": "Disabled"
+    }
+  },
+  "projection": {
+    "head": {
+      "title": "Projection",
+      "description": "See your wealth trajectory over the next N years — multi-account total, monthly precision, inflation-adjusted, with side-by-side scenario comparison."
+    },
+    "banner": {
+      "title": "See the curve N years from now",
+      "body": "Hover for monthly numbers, dropdown to compare scenarios, toggle inflation adjustment in settings to see real purchasing power."
+    },
+    "header": {
+      "endTotal": "Projected end-of-horizon net worth",
+      "start": "Start",
+      "horizonNet": "{horizon} net change"
+    },
+    "empty": {
+      "title": "Add accounts and cash flows first",
+      "subtitle": "The projection runs off real account balances, rates, and every workflow"
+    },
+    "compare": {
+      "label": "Compare scenarios",
+      "placeholder": "Pick one or more scenarios to compare…",
+      "selected": "{count} selected",
+      "real": "Real",
+      "endTotal": "End",
+      "netChange": "Net change",
+      "vsMain": "vs main"
+    },
+    "chart": {
+      "legendTotal": "Net worth",
+      "inflationOverlay": "Real purchasing power ({rate}% annual inflation)",
+      "monteCarloOverlay": "P10–P90 band ({runs} Monte Carlo runs · with volatility & probabilistic events)"
+    },
+    "horizon": {
+      "monthUnit": "mo",
+      "yearUnit": "y"
+    },
+    "stats": {
+      "totalInterest": "Total interest over horizon",
+      "totalInterestSub": "Savings yield + loan interest",
+      "netFlow": "Net cash in over horizon",
+      "netFlowSub": "Income − expenses (excludes transfers and interest)",
+      "totalInflow": "Total inflow",
+      "totalInflowSub": "All INCOME events",
+      "totalOutflow": "Total outflow",
+      "totalOutflowSub": "All EXPENSE events"
+    },
+    "interestBreakdown": {
+      "title": "Interest breakdown",
+      "subtitle": "Each account's contribution to total interest · {range}",
+      "rangeFull": "Full horizon",
+      "rangeFirst12": "Year 1",
+      "rangeLast12": "Final year",
+      "rangeFirst12Sub": "Next 12 months",
+      "rangeLast12Sub": "last 12 months of horizon (mature compounding)",
+      "yearOnly": "{years} years",
+      "monthOnly": "{months} months",
+      "yearMonth": "{years}y {months}m",
+      "netLabel": "Net interest total",
+      "rangeMonths": "{count} months",
+      "annualizedTooltip": "Weighted average annualized net rate, weighted by starting balance",
+      "annualizedLabel": "Annualized ≈ {rate}",
+      "tagNet": "net",
+      "tagDebt": "debt"
+    },
+    "debt": {
+      "title": "Loan progress",
+      "repaid": "Repaid",
+      "remaining": "Remaining"
+    }
+  },
+  "simulator": {
+    "head": {
+      "title": "Step-through sim",
+      "description": "Step through month by month — pause to inspect details, edit balances, rewind. Stress-test your plan in real time."
+    },
+    "banner": {
+      "title": "Step through month by month",
+      "body": "Pause / edit balances / single-step to see each month. Same engine as the projection page, but interactive."
+    },
+    "labelCashflow": "Simulating cash flow",
+    "labelTotalWealth": "Simulating net worth",
+    "duration": "Sim length",
+    "start": "Start simulation",
+    "status": {
+      "idle": "Ready",
+      "running": "Running",
+      "paused": "Paused",
+      "done": "Done"
+    },
+    "noAccounts": {
+      "title": "Add accounts and cash flows first",
+      "subtitle": "The simulator uses your real accounts as the starting point (won't modify the originals)"
+    },
+    "ribbon": {
+      "title": "Account balances",
+      "subtitle": "End-of-month snapshot"
+    },
+    "events": {
+      "title": "This month's events",
+      "count": "{count} events · in {inflow} · out {outflow}"
+    },
+    "ready": "Initial snapshot ready. Hit ▶ to run, or ⏭ to step one month at a time.",
+    "completion": {
+      "title": "Simulation complete · {months} months",
+      "modeCashflow": "Cash flow",
+      "modeWealth": "Net worth",
+      "summary": "{mode} from {start} to {end} · net change {delta}"
+    }
+  },
+  "insights": {
+    "head": {
+      "title": "Insights",
+      "description": "Spot redundant cash flows and optimization opportunities — spend categories / monthly trends / one-tap strategy suggestions."
+    },
+    "banner": {
+      "title": "Auto-detect redundancy and optimization room",
+      "body": "Based on your cash flows and account mix, surfaces spending categories, monthly trends, and one-tap strategy suggestions."
+    },
+    "stats": {
+      "monthlyInflow": "Monthly income",
+      "monthlyInflowSub": "First-month forecast · INCOME workflow + transaction",
+      "monthlyOutflow": "Monthly spending",
+      "monthlyOutflowSub": "First-month forecast · EXPENSE workflow + transaction",
+      "monthlyNet": "Monthly net",
+      "monthlyNetSub": "Income − expenses",
+      "savingsRate": "Savings rate",
+      "savingsRateSub": "Net inflow / monthly income"
+    },
+    "donut": {
+      "title": "Spend by category (by tag · monthly equiv.)",
+      "categoriesCount": "{count} categories",
+      "emptyTitle": "No tagged expense workflows yet",
+      "emptySub": "Add a few expense workflows in /flows and tag them to see the breakdown"
+    },
+    "trend": {
+      "title": "Monthly inflow / outflow trend",
+      "empty": "No monthly data yet"
+    },
+    "tips": {
+      "title": "Optimization tips",
+      "subtitle": "Auto-detected from your current account mix + 12-month projection",
+      "noneTitle": "No obvious optimization room found",
+      "noneSub": "Add more accounts / workflows to get tailored suggestions"
+    }
+  },
+  "export": {
+    "head": {
+      "title": "AI export",
+      "description": "Copy your scenario into ChatGPT / Claude, let it suggest improvements, paste back. Low-friction, no API token, privacy-controlled."
+    },
+    "banner": {
+      "title": "Export markdown / YAML for AI optimization",
+      "body": "Copy the scenario into ChatGPT / Claude, let it suggest improvements, paste back into the app. Low-friction, no API tokens."
+    },
+    "loop": {
+      "title": "AI round-trip (workflow YAML import/export)",
+      "subtitle": "Copy → paste into ChatGPT/Claude to optimize the cash flows → paste the reply back → I'll validate + replace the current scenario's workflows and one-off transactions (accounts untouched)",
+      "copyPrompt": "Copy AI optimization prompt",
+      "copiedPrompt": "Prompt+YAML copied",
+      "copyTooltip": "Copy full prompt + YAML, paste straight into ChatGPT",
+      "applyReply": "Paste AI reply → apply",
+      "noData": "No workflows / transactions yet to export. Add some in /flows or create accounts in /cards.",
+      "questionPlugged": "✓ Whatever you type in 'What to ask the AI?' will be plugged into the optimization prompt — the AI will address that specific question.",
+      "questionHint": "Want the AI to answer a specific question (e.g. 'should I open a LEP?')? Type it in 'What to ask the AI?' below and it'll be appended to the prompt."
+    },
+    "md": {
+      "title": "AI-friendly export",
+      "subtitle": "Generate markdown, copy-paste into ChatGPT / Claude",
+      "sectionsLabel": "Sections to include",
+      "transactionLimit": "How many recent",
+      "horizonLabel": "Forecast length",
+      "questionLabel": "What to ask the AI?",
+      "questionPlaceholder": "e.g. how should I optimize my taxes? Is my asset allocation sensible? Are there any French tax breaks I'm missing?",
+      "preview": "Preview",
+      "previewMeta": "{chars} chars · ~{tokens} tokens",
+      "downloadMd": "Download .md",
+      "copy": "Copy",
+      "copied": "Copied",
+      "emptyHint": "# No data yet\n\nAdd accounts in /cards and cash flows in /flows, then come back here to generate the report.",
+      "copyError": "Copy failed — please select the preview manually",
+      "copyError2": "Copy failed — please select the page text manually"
+    },
+    "horizonPresets": {
+      "1y": "1y",
+      "3y": "3y",
+      "10y": "10y",
+      "15y": "15y"
+    }
+  },
+  "settings": {
+    "head": {
+      "title": "Settings",
+      "description": "Profile / display preferences / data backup — inflation adjustment, wealthMode, JSON import-export."
+    },
+    "banner": {
+      "title": "Profile + display preferences + data backup",
+      "body": "French residency improves AI suggestions; inflation adjustment is in display preferences; data can be one-click imported / exported as JSON."
+    },
+    "profile": {
+      "title": "Profile",
+      "subtitle": "Optional — used to make AI export more relevant"
+    },
+    "display": {
+      "title": "Display preferences",
+      "subtitle": "Affects how net worth is computed across all pages"
+    },
+    "csv": {
+      "title": "Bank CSV import / reconciliation",
+      "subtitle": "Refresh balances monthly + import transaction history to keep data grounded"
+    },
+    "data": {
+      "title": "Data management",
+      "subtitle": "JSON import / export / wipe"
+    },
+    "build": {
+      "version": "Version",
+      "storage": "Storage",
+      "storageValue": "Local IndexedDB",
+      "network": "Network",
+      "networkValue": "No backend · no upload"
+    }
+  }
+}
