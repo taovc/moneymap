@@ -10,7 +10,7 @@
 
 [简体中文](./README.zh-CN.md) · English
 
-> **Try it free → [moneymap.tzstudio.cloud](https://moneymap.tzstudio.cloud)** — no signup, runs entirely in your browser.
+> **Try it free → [moneymap.tzero.work](https://moneymap.tzero.work)** — no signup, runs entirely in your browser.
 
 ---
 
